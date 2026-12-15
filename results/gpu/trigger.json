@@ -1,0 +1,44 @@
+{
+  "seed": 8316421,
+  "trials_per_policy_per_mode": 102400,
+  "batch": 2048,
+  "count": 50,
+  "result": [
+    {
+      "trained_mode": "always",
+      "snapshot": "always-17",
+      "opening_1_native": 0.0013488753749558875,
+      "most_likely_action_native": 17,
+      "most_likely_prob_native": 0.27685426975431005,
+      "triggered": 160,
+      "action_changed": 113,
+      "winner_changed": 76,
+      "cancel_seat0_wins": 51405,
+      "always_seat0_wins": 51407
+    },
+    {
+      "trained_mode": "cancel",
+      "snapshot": "full-17",
+      "opening_1_native": 0.00014806377808379594,
+      "most_likely_action_native": 14,
+      "most_likely_prob_native": 0.7458655939489108,
+      "triggered": 28,
+      "action_changed": 16,
+      "winner_changed": 10,
+      "cancel_seat0_wins": 49501,
+      "always_seat0_wins": 49507
+    },
+    {
+      "trained_mode": "none",
+      "snapshot": "none-17",
+      "opening_1_native": 0.03512371400937297,
+      "most_likely_action_native": 16,
+      "most_likely_prob_native": 0.3326655201774301,
+      "triggered": 8662,
+      "action_changed": 3032,
+      "winner_changed": 2091,
+      "cancel_seat0_wins": 54905,
+      "always_seat0_wins": 56102
+    }
+  ]
+}

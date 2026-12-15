@@ -1,0 +1,9 @@
+{
+  "batch": 1024,
+  "updates": 30,
+  "throughput": 20227.95458838604,
+  "median_sps": 20580.80785618303,
+  "max_rss_mib": 1636.4140625,
+  "torch_peak_allocated_mib": 31.3642578125,
+  "hardware": "Tesla T4"
+}

@@ -1,0 +1,1 @@
+{"at": 400, "args": {"out": "results/two-17", "history": "two", "mode": "cancel", "device": "cpu", "seed": 17, "steps": 3000, "batch": 1024, "minibatch": 1024, "hidden": 128, "threads": 1, "epochs": 3, "every": 100, "min_bid": 3, "eval_pairs": 1024, "lr": 0.001, "entropy": 0.015, "resume": true}}

@@ -1,0 +1,357 @@
+{
+  "n": 10000,
+  "seed": 773351,
+  "rows": [
+    {
+      "train": "always",
+      "mode": "always",
+      "rival": "prob",
+      "win": [
+        0.58775,
+        0.5810777464161807,
+        0.5944222535838193
+      ],
+      "first": 0.5449,
+      "second": 0.6306,
+      "turns": 4.10575
+    },
+    {
+      "train": "always",
+      "mode": "always",
+      "rival": "patient",
+      "win": [
+        0.541,
+        0.5350978913489625,
+        0.5469021086510376
+      ],
+      "first": 0.5341,
+      "second": 0.5479,
+      "turns": 5.2333
+    },
+    {
+      "train": "always",
+      "mode": "always",
+      "rival": "skeptic",
+      "win": [
+        0.6235,
+        0.6164983677670566,
+        0.6305016322329435
+      ],
+      "first": 0.5838,
+      "second": 0.6632,
+      "turns": 3.1745
+    },
+    {
+      "train": "always",
+      "mode": "none",
+      "rival": "prob",
+      "win": [
+        0.2264,
+        0.22034132976678053,
+        0.23245867023321945
+      ],
+      "first": 0.1793,
+      "second": 0.2735,
+      "turns": 2.58095
+    },
+    {
+      "train": "always",
+      "mode": "none",
+      "rival": "patient",
+      "win": [
+        0.26925,
+        0.26300594366345453,
+        0.27549405633654545
+      ],
+      "first": 0.2251,
+      "second": 0.3134,
+      "turns": 3.01485
+    },
+    {
+      "train": "always",
+      "mode": "none",
+      "rival": "skeptic",
+      "win": [
+        0.2349,
+        0.2285192264492845,
+        0.2412807735507155
+      ],
+      "first": 0.1811,
+      "second": 0.2887,
+      "turns": 2.47665
+    },
+    {
+      "train": "always",
+      "mode": "cancel",
+      "rival": "prob",
+      "win": [
+        0.58045,
+        0.5738333176941859,
+        0.5870666823058142
+      ],
+      "first": 0.5447,
+      "second": 0.6162,
+      "turns": 4.03205
+    },
+    {
+      "train": "always",
+      "mode": "cancel",
+      "rival": "patient",
+      "win": [
+        0.53435,
+        0.5284682335569959,
+        0.5402317664430041
+      ],
+      "first": 0.5335,
+      "second": 0.5352,
+      "turns": 5.1531
+    },
+    {
+      "train": "always",
+      "mode": "cancel",
+      "rival": "skeptic",
+      "win": [
+        0.61475,
+        0.6078059551293272,
+        0.6216940448706728
+      ],
+      "first": 0.5837,
+      "second": 0.6458,
+      "turns": 3.11955
+    },
+    {
+      "train": "none",
+      "mode": "always",
+      "rival": "prob",
+      "win": [
+        0.4821,
+        0.4758728827702299,
+        0.48832711722977007
+      ],
+      "first": 0.5175,
+      "second": 0.4467,
+      "turns": 4.13795
+    },
+    {
+      "train": "none",
+      "mode": "always",
+      "rival": "patient",
+      "win": [
+        0.481,
+        0.4741455678160728,
+        0.48785443218392716
+      ],
+      "first": 0.4946,
+      "second": 0.4674,
+      "turns": 4.65915
+    },
+    {
+      "train": "none",
+      "mode": "always",
+      "rival": "skeptic",
+      "win": [
+        0.63685,
+        0.6307769508906195,
+        0.6429230491093806
+      ],
+      "first": 0.6987,
+      "second": 0.575,
+      "turns": 3.3107
+    },
+    {
+      "train": "none",
+      "mode": "none",
+      "rival": "prob",
+      "win": [
+        0.5091,
+        0.5031946963692374,
+        0.5150053036307626
+      ],
+      "first": 0.4734,
+      "second": 0.5448,
+      "turns": 2.53075
+    },
+    {
+      "train": "none",
+      "mode": "none",
+      "rival": "patient",
+      "win": [
+        0.5358,
+        0.529875172615548,
+        0.5417248273844522
+      ],
+      "first": 0.4733,
+      "second": 0.5983,
+      "turns": 3.1433
+    },
+    {
+      "train": "none",
+      "mode": "none",
+      "rival": "skeptic",
+      "win": [
+        0.5424,
+        0.5361969094516011,
+        0.5486030905483988
+      ],
+      "first": 0.5136,
+      "second": 0.5712,
+      "turns": 2.3559
+    },
+    {
+      "train": "none",
+      "mode": "cancel",
+      "rival": "prob",
+      "win": [
+        0.48845,
+        0.4821580671540858,
+        0.49474193284591417
+      ],
+      "first": 0.5172,
+      "second": 0.4597,
+      "turns": 4.1155
+    },
+    {
+      "train": "none",
+      "mode": "cancel",
+      "rival": "patient",
+      "win": [
+        0.49125,
+        0.4844135435009249,
+        0.4980864564990751
+      ],
+      "first": 0.4995,
+      "second": 0.483,
+      "turns": 4.6272
+    },
+    {
+      "train": "none",
+      "mode": "cancel",
+      "rival": "skeptic",
+      "win": [
+        0.6404,
+        0.6343351564861832,
+        0.6464648435138167
+      ],
+      "first": 0.6984,
+      "second": 0.5824,
+      "turns": 3.2927
+    },
+    {
+      "train": "cancel",
+      "mode": "always",
+      "rival": "prob",
+      "win": [
+        0.53175,
+        0.5251024947805537,
+        0.5383975052194462
+      ],
+      "first": 0.5268,
+      "second": 0.5367,
+      "turns": 4.89475
+    },
+    {
+      "train": "cancel",
+      "mode": "always",
+      "rival": "patient",
+      "win": [
+        0.58555,
+        0.5792820920955594,
+        0.5918179079044407
+      ],
+      "first": 0.6048,
+      "second": 0.5663,
+      "turns": 6.0668
+    },
+    {
+      "train": "cancel",
+      "mode": "always",
+      "rival": "skeptic",
+      "win": [
+        0.5233,
+        0.5162557145448698,
+        0.5303442854551301
+      ],
+      "first": 0.5188,
+      "second": 0.5278,
+      "turns": 3.63375
+    },
+    {
+      "train": "cancel",
+      "mode": "none",
+      "rival": "prob",
+      "win": [
+        0.2963,
+        0.29041133871896435,
+        0.30218866128103566
+      ],
+      "first": 0.2011,
+      "second": 0.3915,
+      "turns": 2.5415
+    },
+    {
+      "train": "cancel",
+      "mode": "none",
+      "rival": "patient",
+      "win": [
+        0.39535,
+        0.38885874909326146,
+        0.4018412509067385
+      ],
+      "first": 0.3277,
+      "second": 0.463,
+      "turns": 3.14985
+    },
+    {
+      "train": "cancel",
+      "mode": "none",
+      "rival": "skeptic",
+      "win": [
+        0.30175,
+        0.2957445483054973,
+        0.30775545169450275
+      ],
+      "first": 0.2068,
+      "second": 0.3967,
+      "turns": 2.3781
+    },
+    {
+      "train": "cancel",
+      "mode": "cancel",
+      "rival": "prob",
+      "win": [
+        0.53435,
+        0.5276656612136352,
+        0.5410343387863648
+      ],
+      "first": 0.5269,
+      "second": 0.5418,
+      "turns": 4.82295
+    },
+    {
+      "train": "cancel",
+      "mode": "cancel",
+      "rival": "patient",
+      "win": [
+        0.5883,
+        0.5820214689032487,
+        0.5945785310967514
+      ],
+      "first": 0.6049,
+      "second": 0.5717,
+      "turns": 6.0004
+    },
+    {
+      "train": "cancel",
+      "mode": "cancel",
+      "rival": "skeptic",
+      "win": [
+        0.52475,
+        0.5176878662315604,
+        0.5318121337684397
+      ],
+      "first": 0.5188,
+      "second": 0.5307,
+      "turns": 3.56365
+    }
+  ]
+}
