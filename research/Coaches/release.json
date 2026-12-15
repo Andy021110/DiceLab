@@ -1,0 +1,9 @@
+{
+  "transfer_sha": "1985fdfa42f7bdd01dc3c20b736e24d7fa1ebe78dfd7d2934b2efd6e432f136f",
+  "deploy_v2": true,
+  "round1_main": 63.35636,
+  "round2_main": 66.81714,
+  "round1_retest": 50.396729,
+  "round2_retest": 59.421794,
+  "plan_sha": "a578b6c82dcaa03a879733ef51c69d0f5d33cda4ec35cd52328834f8b1249944"
+}

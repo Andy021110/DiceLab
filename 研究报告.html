@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>没摇到 5，为什么还叫三个 5？ · DiceLab 研究报告</title>
+<style>
+:root {
+  --ink:#122f34;--muted:#576e71;--green:#046a58;--light:#ddf0e9;--brown:#aa5627;--rule:#d6e2df;
+  color:var(--ink);background:#f9fbfa;font:16px/1.72 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ol{margin:0}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;color:inherit;padding:0;font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #cd7f25;outline-offset:4px}
+svg{display:block;flex:none}
+.wrap{width:min(1112px,90%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+.top,.brand,.menu,.tools,.key,.legend,.flag,.stamps,.topline,.motto{display:flex;align-items:center}
+.top,.topline,.motto{justify-content:space-between}
+.top{min-height:75px;gap:14px}
+.brand{gap:9px;font-weight:800;letter-spacing:-1px;font-size:24px;line-height:1}
+.brand span{font-size:14px;letter-spacing:0;font-weight:500;border-left:1px solid var(--rule);padding:3px 0 3px 15px;margin-left:5px;color:#52676b}
+.menu,.tools{font-size:14px;font-weight:550;gap:24px;color:#425d60}
+.menu a:hover,.tools button:hover,.resources a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+.tools a{color:white;background:var(--green);padding:8px 17px;border-radius:30px}
+.tools a:hover{background:#055749}
+section{padding:52px 0;scroll-margin-top:10px}
+section+section{border-top:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5.4%;padding:60px 0 54px}
+.flag{color:#126659;gap:8px;font-size:14px;font-weight:650;letter-spacing:.2px}
+.flag:before{content:"";height:8px;width:8px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(33px,3.67vw,48px);line-height:1.32;letter-spacing:-1.5px;font-weight:750;margin:17px 0 20px}
+.lead{color:#355458;font-size:17px;line-height:1.86}
+.stamps{gap:17px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px;margin-top:25px}
+.stamps div{display:grid}
+.stamps small{font-size:12px;color:var(--muted)}
+.stamps b{font-size:18px;font-weight:650;line-height:1.35}
+.stamps div+div{border-left:1px solid #cad9d5;padding-left:18px}
+.felt{
+  border-radius:24px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 40% 23%,#187661,#0c5c50 65%,#073e39);
+  box-shadow:inset 0 0 28px #03261c4a,0 9px 23px #08272012;color:#fff;padding:38px clamp(25px,3.6vw,52px)
+}
+.felt::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 185 185' width='185' height='185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h185v185H0z' filter='url(%23f)'/%3E%3C/svg%3E")}
+.felt::after{content:"";position:absolute;inset:10px;border:1px solid #efd69866;border-radius:16px;z-index:-1;outline:1px dashed #f9e6a030;outline-offset:-5px}
+.felt h3,.felt p{font-weight:500;color:#d9eee8;text-align:center}
+.felt h3{font-size:15px}
+.felt p{font-size:13px;margin:29px 0 14px;display:flex;align-items:center;gap:10px}
+.felt p:after,.felt p:before{content:"";height:1px;flex:1;background:#d9eee85c}
+.hand{display:flex;justify-content:center;gap:5%;margin:28px auto 38px}
+.die{
+  width:15%;aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:2.2%;gap:5%;border-radius:19%;
+  background:linear-gradient(127deg,#fff,#fffaf0 62%,#e7ddc4);box-shadow:inset 0 -3px 4px #d5c7a555,0 5px 0 #c4b79b,1px 9px 10px #031b1980;
+  transform:rotate(-8deg) translateY(4%)
+}
+.die:nth-child(even){transform:rotate(7deg) translateY(-5%)}
+.die:nth-child(3){transform:rotate(-3deg)}
+.die i{border-radius:50%;background:#1c3844;box-shadow:inset 1px 1px 3px #15121399}
+.die.red i{background:#ce392c}
+.die.one i{scale:1.5}
+.chance+.chance{margin-top:14px}
+.chance>div{display:flex;justify-content:space-between;line-height:1.5;align-items:center;gap:10px}
+.chance strong{font-size:19px}
+.chance em{font-size:13px;opacity:.78;flex:1;font-style:normal}
+.chance small{font-size:15px}
+.chance i,.meter,.range,.pair,.batch b{display:block;position:relative}
+.chance i{height:7px;background:#d6ffe826;border-radius:6px;margin-top:4px}
+.chance i b,.meter i,.batch i{height:100%;border-radius:inherit;display:block}
+.chance i b{background:#ffdb8e}
+.chance+.chance i b{background:#98dac7}
+h2{font-weight:700;font-size:clamp(25px,2.45vw,34px);line-height:1.4;letter-spacing:-.55px;margin:0 0 15px}
+h3{font-size:20px;font-weight:650;line-height:1.5}
+.intro{max-width:900px;color:#3e565b;line-height:1.8}
+.intro strong{font-weight:650;color:var(--ink)}
+.intro+.intro{margin-top:10px}
+.topic{background:white;border:1px solid #dbe6e2;border-radius:18px;padding:25px 29px;margin-top:25px}
+.topic+.topic{margin-top:16px}
+.topline{gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.key,.axis,.legend,.fine,.hint,.sub,.resources,.motto{color:var(--muted);font-size:13px}
+.legend{gap:20px;flex-wrap:wrap}
+.key{gap:8px}
+.key i,.marker,.range .pin{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--green)}
+.key i.soft,.marker.soft{background:white;border:2px solid var(--brown)}
+.key i.rulekey{height:2px;width:18px;border-radius:0;background:#c1d4cf}
+.strong,.good{color:var(--green)}
+.bad{color:var(--brown)}
+.softword{color:var(--muted)}
+.fine{margin-top:15px;line-height:1.8}
+.fine a,.resources a{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bed1cb}
+.footnote{font-size:14px;color:#4e696b;margin-top:19px;max-width:965px}
+.observation{display:flex;align-items:baseline;gap:12px;margin:19px 0 0;color:#294849;line-height:1.8;font-size:15px}
+.observation::before{content:"";display:block;width:8px;height:8px;background:#d49a54;border-radius:50%;flex:none;align-self:flex-start;margin-top:.62em}
+.trow,.forest,.response,.t4row,.speed{display:grid;align-items:center;gap:18px;font-size:15px;line-height:1.45;min-height:52px}
+.trow{grid-template-columns:minmax(9.1em,1.28fr) .9fr 2.8fr .76fr .76fr 1.82fr}
+.trow+.trow,.forest+.forest,.response+.response,.t4row+.t4row,.speed+.speed{border-top:1px solid #e6eeeb}
+.trow>span:not(:first-child),.forest>span:not(:first-child),.response>span:not(:first-child),.t4row>span:not(:first-child),.speed>span:not(:first-child){text-align:right}
+.col{font-size:13px;font-weight:500;color:#597071;min-height:35px}
+.trow b,.forest b,.response b,.t4row b{font-weight:650}
+.col span{white-space:nowrap}
+.val{font-size:16px}
+.band b{display:block}
+.band small{display:block;color:var(--muted);font-size:12px}
+.trow.data{min-height:62px}
+.pair{height:38px}
+.pair,.range{position:relative;background:linear-gradient(to right,transparent 49.8%,#a9c4bc 49.8% 50.2%,transparent 50.2%)}
+.pair i.line,.range i.line{position:absolute;top:50%;transform:translateY(-50%);height:3px;border-radius:4px;background:#9fbcb5}
+.pair:after,.range:after{content:"";position:absolute;inset:0;border-left:1px solid #dae5e1;border-right:1px solid #dae5e1;pointer-events:none}
+.marker,.range .pin{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1}
+.axis{display:flex;justify-content:space-between;line-height:1.4}
+.forest{grid-template-columns:1fr 1fr 3.45fr 1fr 1.45fr}
+.range{height:33px}
+.range .line:before,.range .line:after{content:"";position:absolute;height:10px;width:1px;top:50%;transform:translateY(-50%);background:currentColor}
+.range .line:before{left:0}
+.range .line:after{right:0}
+.range i.line,.range .pin{background:currentColor}
+.range .pin{box-shadow:0 0 0 1px white;width:11px;height:11px}
+.history{grid-template-columns:.78fr 1.03fr 1.03fr 1.03fr 2.15fr .91fr 1.65fr}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin-top:24px}
+.comparison p{font-size:15px;color:#365254;margin-top:9px}
+.correction{padding:20px 24px;background:#ecf5f1;border-radius:14px}
+.correction h3{font-size:16px;color:var(--green)}
+.correction p{font-size:14px;line-height:1.8}
+.response{grid-template-columns:minmax(9.1em,1.6fr) 1fr 1fr 3fr .9fr}
+.meter{height:10px;background:#e5eeeb;border-radius:4px}
+.meter i{background:#177865}
+.meter:after{content:"";position:absolute;left:50%;width:1px;top:-3px;bottom:-3px;background:#bb975f}
+.response .meter i{background:#147c68}
+.t4row{grid-template-columns:1.25fr repeat(3,1fr) 1.14fr}
+.t4row.micro{grid-template-columns:1.25fr repeat(3,1fr)}
+.mini{position:relative;padding:9px 12px;border-radius:7px}
+.speed{grid-template-columns:1.05fr 1.24fr 1.24fr 3fr 1fr}
+.batch{display:grid;gap:4px}
+.batch b{height:7px;border-radius:2px;background:#edf3f1}
+.batch i{background:var(--green)}
+.batch b:first-child i,.key i.cpu{background:#829e9d}
+.ledger{padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:33px}
+.ledger p{color:var(--muted);font-size:14px;line-height:1.8;margin-top:8px}
+.ledger h3{font-size:16px}
+footer{padding-bottom:36px}
+.resources{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--rule)}
+.motto{font-weight:500}
+.mobile{display:none}
+.switch{display:flex;align-items:center;gap:5px;padding:3px;background:#f0f5f4;border-radius:25px;font-size:13px}
+.switch button{padding:4px 10px;border-radius:23px;color:#456266}
+.switch button[aria-pressed=true]{background:#fff;color:var(--green);font-weight:600;box-shadow:0 1px 3px #0226211a}
+@media(max-width:1000px){
+  .wrap{width:93%}
+  .menu,.tools{gap:14px}
+  .brand span{display:none}
+  .hero{gap:4%;grid-template-columns:1.1fr 1fr}
+  .lead{font-size:16px}
+  .stamps{gap:9px}
+  .stamps div+div{padding-left:10px}
+  .stamps b{font-size:16px}
+  .trow,.forest,.response,.speed,.t4row{gap:10px;font-size:14px}
+  .col{font-size:12px}
+  .topic{padding:23px}
+}
+@media(max-width:760px){
+  .wrap{width:min(91%,600px)}
+  .top{flex-wrap:wrap;gap:0;padding:13px 0 9px}
+  .brand{font-size:22px}
+  .brand svg{width:31px}
+  .menu{order:3;width:100%;justify-content:space-between;padding-top:10px;font-size:13px}
+  .tools{font-size:13px}
+  .tools a{padding:6px 12px}
+  .hero{grid-template-columns:1fr;gap:24px;padding:30px 0}
+  h1{font-size:clamp(29px,7.8vw,37px);margin:11px 0 15px;letter-spacing:-1px}
+  .lead,.intro{font-size:15px}
+  .flag{font-size:13px}
+  .stamps{padding-top:14px;margin-top:15px}
+  .stamps b{font-size:15px}
+  .felt{padding:28px 30px;border-radius:18px}
+  .felt::after{inset:8px;border-radius:13px}
+  .hand{max-width:330px;margin:20px auto 25px}
+  .felt p{margin:15px 0 10px}
+  .chance strong{font-size:17px}
+  .chance+.chance{margin-top:11px}
+  .chance em{font-size:12px}
+  section{padding:33px 0}
+  .topic{margin-top:18px;padding:17px 15px}
+  .topline{gap:9px;margin-bottom:15px}
+  h3{font-size:17px}
+  .legend{gap:10px 14px}
+  .legend,.fine,.key,.axis{font-size:12px}
+  .mobile{display:inline;font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+  .col{display:none}
+  .trow,.forest,.response,.speed,.t4row{gap:5px 9px;padding:12px 0;align-items:center}
+  .trow>span:nth-child(n),.forest>span:nth-child(n),.response>span:nth-child(n),.speed>span:nth-child(n),.t4row>span:nth-child(n){text-align:left}
+  .trow{grid-template-columns:1fr 1fr 1.2fr}
+  .trow .desc{grid-column:1/3;font-size:15px}
+  .trow>span:nth-child(2){text-align:right;white-space:nowrap}
+  .trow .pair{grid-column:1/-1;height:18px;margin-block:5px}
+  .trow .band{grid-column:3;grid-row:3;text-align:right!important}
+  .trow .val,.response .val,.forest .val,.speed .val{display:grid;font-size:14px}
+  .band small{font-size:10px;white-space:nowrap}
+  .forest{grid-template-columns:1fr 1fr 1.2fr}
+  .forest .range,.response .meter,.batch{grid-column:1/-1;grid-row:3}
+  .forest .range{height:21px;margin-top:5px}
+  .forest>span:nth-child(4){text-align:right}
+  .forest>span:nth-child(5){grid-column:1/-1;color:#516767;font-size:12px}
+  .history{grid-template-columns:repeat(3,1fr)}
+  .history>span:nth-child(1){grid-column:1/3;grid-row:1}
+  .history>span:nth-child(6){grid-column:3;grid-row:1;text-align:right}
+  .history>span:nth-child(5){grid-row:3}
+  .history>span:nth-child(7){grid-column:1/-1;grid-row:4;color:#516767;font-size:12px}
+  .history>span:nth-child(4){text-align:left}
+  .comparison,.ledger{grid-template-columns:1fr;gap:18px}
+  .correction{padding:15px}
+  .response,.speed{grid-template-columns:repeat(3,1fr)}
+  .response>span:nth-child(1),.speed>span:nth-child(1){grid-column:1/3}
+  .response>span:nth-child(5),.speed>span:nth-child(5){grid-row:1;grid-column:3;text-align:right}
+  .response .meter,.batch{height:8px;margin:6px 0}
+  .batch{height:auto}
+  .t4row,.t4row.micro{grid-template-columns:repeat(3,1fr)}
+  .t4row>span:first-child{grid-column:1/-1}
+  .t4row>span:last-child:not(.mini){grid-column:1/-1}
+  .mini{padding:6px 7px;display:grid}
+  .mini .mobile{font-size:10px}
+  .observation{font-size:14px}
+  .resources{gap:10px}
+}
+@page{size:A4;margin:14mm 14mm 13mm}
+@media print{
+  :root{font-size:10.5pt;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrap{width:100%}
+  nav,.tools,.switch,.resources,.mobile,.menu{display:none!important}
+  .top{min-height:12mm;padding:0}
+  .brand,.brand span{display:flex}
+  .brand{font-size:16pt}
+  .brand svg{width:25px}
+  section,.hero{padding:7mm 0}
+  .hero{grid-template-columns:1.18fr 1fr;gap:4%}
+  h1{font-size:23pt;letter-spacing:-1px;margin:6px 0 13px}
+  h2{font-size:18pt;margin-bottom:8px}
+  h3{font-size:12pt}
+  .flag,.lead,.intro,.observation,.comparison p,.correction p,.ledger p{font-size:10pt}
+  .fine,.legend,.footnote{font-size:8.5pt;line-height:1.55;margin-top:10px}
+  .stamps{gap:9px;padding-top:9px;margin-top:10px}
+  .stamps b{font-size:10pt}
+  .stamps small{font-size:8pt}
+  .stamps div+div{padding-left:10px}
+  .felt{padding:23px 27px}
+  .hand{margin:12px auto 24px}
+  .felt p{font-size:8pt;margin:9px 0}
+  .chance strong{font-size:11pt}
+  .chance small,.chance em,.felt h3{font-size:9pt}
+  .topic{padding:13px 15px;border-radius:10px;margin-top:15px;break-inside:avoid}
+  .topline{margin-bottom:6px;gap:8px}
+  .trow,.forest,.response,.speed,.t4row{min-height:32px;gap:10px;font-size:9pt}
+  .trow.data{min-height:42px}
+  .band small{font-size:7.3pt}
+  .col,.axis,.key{font-size:8pt}
+  .val{font-size:9pt}
+  .pair,.range{height:22px}
+  .mini{padding:6px 8px}
+  .observation,.comparison{margin-top:10px}
+  .comparison{gap:16px}
+  .correction{padding:12px 14px}
+  .ledger{gap:16px;padding:12px 0}
+  .ledger h3,.ledger p{font-size:8.5pt}
+  .motto{font-size:8pt}
+  .hero,section,.ledger,.observation,footer{break-inside:avoid}
+  .hero,#transfer{padding:3.6mm 0}
+  #transfer .trow.data{min-height:37px}
+  #transfer .fine,#transfer .footnote{line-height:1.45;margin-top:8px}
+  .hero .lead{font-size:9.5pt;line-height:1.65}
+  #risk,#response,#rules{break-before:page;border-top:0}
+  #rules,#compute,#micro{padding:4mm 0}
+  #rules .intro,#compute .intro,#micro .intro{line-height:1.6}
+  #rules .topic .intro{font-size:9pt;margin-bottom:10px}
+  .motto a{display:none}
+  footer{padding-bottom:0}
+  h2,h3,.intro{break-after:avoid}
+}
+.t4row.trigger{grid-template-columns:1.4fr repeat(3,1fr)}
+.t4row.trigger.col{margin-top:13px}
+strong{font-weight:650}
+h2{text-wrap:balance}
+@media screen and (max-width:760px){
+  .t4row.trigger{grid-template-columns:1fr 1fr 1.1fr}
+  .t4row.trigger>span:last-child{grid-column:auto}
+  .t4row.trigger .val{display:grid}
+  .trow .band:before{content:"差值与 95% 区间";font-size:10px;color:var(--muted)}
+  .trow .band b{line-height:1.3}
+  .trow .val{align-self:start;padding-top:1px}
+}
+@media print{
+  #rules,#compute{padding:3mm 0}
+  #rules .topic,#compute .topic{padding:11px 13px;margin-top:10px}
+  #rules .t4row,#compute .speed{min-height:27px}
+  #rules .mini{padding-block:4px}
+  #rules .intro,#rules figcaption,#compute figcaption{line-height:1.45}
+  #rules .t4row.trigger.col{margin-top:7px}
+  #rules h2,#compute h2{font-size:16pt;margin-bottom:6px}
+  .ledger{padding:5px 0 8px}
+  .ledger p{line-height:1.5;margin-top:5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#opening">
+      <svg width="34" height="36" viewBox="0 0 46 50" fill="none" aria-hidden="true">
+        <path fill="#0e7766" d="M21.4 1.5a4 4 0 0 1 3.3 0l18.2 9.7L23 21.9 3 11.2z"/>
+        <path fill="#07554c" d="M1.6 14l19.9 10.7v23L3.3 37.8q-1.7-.9-1.7-3z"/>
+        <path fill="#083e3c" d="M44.4 14L24.5 24.7v23l18.2-9.9q1.7-.9 1.7-3z"/>
+        <ellipse cx="23" cy="11.5" rx="5.3" ry="3.0" fill="#f9da83"/>
+        <g fill="white"><ellipse cx="7.6" cy="23.7" rx="2.2" ry="2.7"/><ellipse cx="15.4" cy="37.5" rx="2.2" ry="2.7"/><ellipse cx="30" cy="38" rx="2.2" ry="2.65"/><ellipse cx="34.5" cy="30.7" rx="2.2" ry="2.65"/><ellipse cx="39" cy="23.4" rx="2.2" ry="2.65"/></g>
+      </svg>
+      DiceLab <span>研究报告</span>
+    </a>
+    <nav class="menu" aria-label="报告目录"></nav>
+    <div class="tools"><button onclick="window.print()">打印报告</button><a href="DiceLab.html">进入对战桌 ↗</a></div>
+  </div>
+</header>
+<main class="wrap"></main>
+<footer class="wrap">
+  <div class="ledger">
+    <div><h3>实验边界</h3><p>玩家只能看见自己的骰子、叫骰记录与公开规则。PPO 根据终局输赢学习，训练对手包括当前策略、历史快照和固定概率策略。本报告没有人类样本。</p></div>
+    <div><h3>如何理解区间</h3><p>95% 区间只描述冻结策略下的抽样误差。不同种子代表重新训练的不同结果，牌局再多也不能替代独立训练。事后提出的比较均作探索性解释。</p></div>
+  </div>
+  <nav class="resources" aria-label="复核资料">
+    <a href="README.md">复现实验</a>
+    <a href="docs/protocol.md">初始协议</a>
+    <a href="docs/adjustment.md">对手修订说明</a>
+    <a href="docs/bluff.md">冒险判定方法</a>
+    <a href="results/bluff/full-17/findings.md">首叫个案原始分析</a>
+    <a href="results/report.json">图表数据</a>
+  </nav>
+  <div class="motto">DiceLab　双人吹牛骰研究<a href="#opening">回到开头 ↑</a></div>
+</footer>
+<script>
+const D={"trainGames": 36864000, "cpuGames": 27648000, "gpuGames": 9216000, "transfers": [{"rival": "原对手 · 17", "original": 0.6097, "safe": 0.4829, "original_called": 0.0, "safe_called": 0.029566666666666668, "delta": [0.1268, 0.11983164577573904, 0.13376835422426095]}, {"rival": "全历史 · 29", "original": 0.8209666666666666, "safe": 0.5883333333333334, "original_called": 0.0, "safe_called": 0.0052, "delta": [0.23263333333333333, 0.2270330444149703, 0.23823362225169636]}, {"rival": "全历史 · 43", "original": 0.6698333333333333, "safe": 0.5292666666666667, "original_called": 0.0, "safe_called": 0.0010333333333333334, "delta": [0.14056666666666667, 0.1340331491877902, 0.14710018414554316]}, {"rival": "信任型 15%", "original": 0.6134, "safe": 0.6126666666666667, "original_called": 0.0, "safe_called": 0.0, "delta": [0.0007333333333333333, -0.004856477575987574, 0.006323144242654241]}, {"rival": "概率型 50%", "original": 0.4126666666666667, "safe": 0.46796666666666664, "original_called": 0.13326666666666667, "safe_called": 0.13256666666666667, "delta": [-0.0553, -0.06165501356145078, -0.04894498643854922]}, {"rival": "怀疑型 69%", "original": 0.23046666666666665, "safe": 0.5999666666666666, "original_called": 0.45893333333333336, "safe_called": 0.4613333333333333, "delta": [-0.3695, -0.37622820608505825, -0.36277179391494174]}], "history": [{"seed": 17, "full": 0.553525, "two": 0.550025, "last": 0.438175, "diff": [0.11535, 0.10891982155925062, 0.12178017844074937]}, {"seed": 29, "full": 0.600275, "two": 0.568325, "last": 0.60045, "diff": [-0.000175, -0.006364262632357204, 0.006014262632357204]}, {"seed": 43, "full": 0.57265, "two": 0.584975, "last": 0.544625, "diff": [0.028025, 0.021776594623195828, 0.03427340537680417]}], "responses": [{"model": "全历史 · 17", "first": 0.6833090103664704, "second": 0.6818112966703074, "mean": 0.682560153518389}, {"model": "最近两口 · 17", "first": 0.9816738562465884, "second": 0.7525515669547638, "mean": 0.867112711600676}, {"model": "仅上一口 · 17", "first": 0.7344877842930555, "second": 0.865814423692341, "mean": 0.8001511039926983}, {"model": "全历史 · 29", "first": 0.8689740744541974, "second": 0.8881262638093168, "mean": 0.8785501691317571}, {"model": "最近两口 · 29", "first": 0.9721298723269025, "second": 0.8856572769177495, "mean": 0.928893574622326}, {"model": "仅上一口 · 29", "first": 0.7325774639635327, "second": 0.7852617973713661, "mean": 0.7589196306674495}, {"model": "全历史 · 43", "first": 0.9283506548899372, "second": 0.8058473735739803, "mean": 0.8670990142319588}, {"model": "最近两口 · 43", "first": 0.8982495908962681, "second": 0.87100497672176, "mean": 0.8846272838090141}, {"model": "仅上一口 · 43", "first": 0.7265144999200128, "second": 0.8205464514275653, "mean": 0.7735304756737891}], "bluff": [{"seed": 17, "nodes": 6160, "delta": [0.010138494318181817, 0.004513302737202535, 0.015805517421758244]}, {"seed": 29, "nodes": 3098, "delta": [0.00886156391220142, 0.0001371023672118566, 0.017273017334017596]}, {"seed": 43, "nodes": 4258, "delta": [0.041168829262564585, 0.03468358871116961, 0.04754704725923706]}], "gpu": [{"name": "无万能", "turns": 2.53075, "prob": 0.5091, "patient": 0.5358, "skeptic": 0.5424, "trigger": 8662, "flip": 2091}, {"name": "始终万能", "turns": 4.10575, "prob": 0.58775, "patient": 0.541, "skeptic": 0.6235, "trigger": 160, "flip": 76}, {"name": "叫 1 后取消", "turns": 4.82295, "prob": 0.53435, "patient": 0.5883, "skeptic": 0.52475, "trigger": 28, "flip": 10}], "gpuBench": [{"batch": 256, "cpu": 24724, "gpu": 8986}, {"batch": 1024, "cpu": 38603, "gpu": 20228}, {"batch": 4096, "cpu": 29230, "gpu": 22846}], "micro": [{"faces": 3, "cancel": 0.6666666666666666, "always": 0.6666666666666666, "none": 0.4444444444444444}, {"faces": 4, "cancel": 0.5, "always": 0.5, "none": 0.4375}], "case": {"hand": [3, 4, 4, 6, 6], "called": 17, "safe": 16, "probability": 0.2098765432098765, "safeProbability": 0.8683127572016446, "won": false}, "bluffGames": 5000, "transferN": 30000, "gpuTrain": 3072000, "gpuPairs": 10000, "triggerN": 102400};
+(() => {
+  const fmt=n=>n.toLocaleString('zh-CN');
+  const pct=(x,n=2)=>(x*100).toFixed(n)+'%';
+  const signed=x=>(x<0?'−':x>0?'+':'')+(Math.abs(x)*100).toFixed(2);
+  const ci=x=>'['+signed(x[1])+', '+signed(x[2])+']';
+  const color=x=>x[1]>0?'good':x[2]<0?'bad':'softword';
+  const safe=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  // Preserve the archived model labels in D while using descriptive names in charts.
+  const names={'全历史':'本局全部叫骰','最近两口':'最近 2 次叫骰','仅上一口':'最近 1 次叫骰'};
+  const modelName=x=>safe(String(x).replace(/^[^· ]+(?= · )/,k=>names[k]||k));
+  const main=document.querySelector('main');
+  const menu=document.querySelector('.menu');
+  const C=D.case;
+  const leg=(cls,label)=>'<span class="key"><i class="'+cls+'"></i>'+label+'</span>';
+  const mob=t=>'<small class="mobile">'+t+' </small>';
+  const rate=(x,t)=>'<span class="val">'+mob(t)+pct(x)+'</span>';
+  const bid=id=>Math.ceil(id/6)+' 个 '+((id-1)%6+1);
+  const pp=x=>Math.abs(x*100).toFixed(2)+' 个百分点';
+  const cmp=x=>(x>0?'高出 ':x<0?'低了 ':'相差 ')+pp(x);
+  const axis=(low,mid,high)=>'<div class="axis"><span>'+low+'</span><span>'+mid+'</span><span>'+high+'</span></div>';
+  const meter=x=>'<div class="meter" aria-hidden="true"><i style="width:'+pct(x)+'"></i></div>';
+  const extent=es=>Math.max(1,Math.ceil(Math.max(...es.flat().map(x=>Math.abs(x)))*100));
+  const scale=a=>axis('−'+a,'0','+'+a);
+  const valueCell=(x,t)=>'<span class="mini" style="background:rgba('+(x>.5?'7,125,99':'190,87,32')+','+(.035+Math.abs(x-.5)*.7)+')">'+mob(t)+pct(x)+'</span>';
+  function chartInterval(x,a){
+    const dx=v=>((v*100/a+1)*50).toFixed(3)+'%';
+    return '<div class="range '+color(x)+'" aria-hidden="true"><i class="line" style="left:'+dx(x[1])+';right:'+dx(-x[2])+'"></i><i class="pin" style="left:'+dx(x[0])+'"></i></div>';
+  }
+  function add(id,body,nav=''){
+    main.insertAdjacentHTML('beforeend','<section id="'+id+'" class="'+(id==='opening'?'hero':'chapter')+'">'+body+'</section>');
+    if(nav)menu.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+nav+'</a>');
+  }
+  const die=v=>{
+    const pips=[[],[5],[3,7],[3,5,7],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
+    return '<span class="die '+(v===4?'red':v===1?'red one':'')+'">'+pips[v].map(p=>'<i style="grid-area:'+Math.ceil(p/3)+'/'+((p-1)%3+1)+'"></i>').join('')+'</span>';
+  };
+  const chance=(action,label,p)=>'<div class="chance"><div><small>'+bid(action)+'</small><em>'+label+'</em><strong>'+pct(p)+'</strong></div><i><b style="width:'+pct(p)+'"></b></i></div>';
+  const stamp=(t,n)=>'<div><small>'+t+'</small><b>'+fmt(n)+'</b></div>';
+  if(C){
+    add('opening',
+      '<div><div class="flag">双人五骰　强化学习实验</div><h1>手里没 1，也没 5。<br>为什么叫「三个 5」？</h1>'+
+      '<p class="lead">一盘自我对弈里，先手摇出了 '+C.hand.join('、')+'。它明明可以叫「'+bid(C.safe)+'」，却选了「'+bid(C.called)+'」。就算 1 点能当 5 用，叫 3 个 5 也全靠对手的骰子。</p>'+
+      '<p class="lead">模型在这盘'+(C.won?'赢了':'输了')+'。要判断叫 3 个 5 值不值，我们得从叫骰前重新开始，只换首叫，再换几个对手。</p>'+
+      '<div class="stamps">'+stamp('累计训练局数',D.trainGames)+stamp('本机 CPU',D.cpuGames)+(D.gpuGames?stamp('Colab T4',D.gpuGames):'')+'</div></div>'+
+      '<figure class="felt"><h3>先手骰子 · 可看本局全部叫骰</h3><div aria-hidden="true" class="hand">'+C.hand.map(die).join('')+'</div><p>如果对手一定开，这两种叫法各有多大把握？</p>'+
+      chance(C.called,'模型实叫',C.probability)+chance(C.safe,'最高成立率',C.safeProbability)+'</figure>');
+  }else add('opening','<h1>吹牛骰里的冒险与推断</h1><p class="lead">双人五骰，按完整对局训练 PPO 决策模型。累计训练 '+fmt(D.trainGames)+' 局。</p>');
+
+  if(D.transfers.length){
+    const data=D.transfers,base=data[0],least=data.reduce((a,b)=>a.delta[0]<b.delta[0]?a:b);
+    const top=data.reduce((a,b)=>a.delta[0]>b.delta[0]?a:b);
+    const observation=base!==least?
+      '对阵原来的模型，喊「三个 5」的终局胜率比选最稳的叫法<strong>'+cmp(base.delta[0])+'</strong>。换成“'+modelName(least.rival)+'”，同样叫「三个 5」的终局胜率却<strong>'+cmp(least.delta[0])+'</strong>。':'先手固定使用同一模型，比较不同后手的反应。';
+    const row=r=>'<div class="trow data"><span class="desc"><b>'+modelName(r.rival)+'</b></span><span>'+mob('立即开')+pct(r.original_called)+'</span>'+
+      '<div class="pair" aria-hidden="true"><i class="line" style="left:'+pct(Math.min(r.original,r.safe))+';width:'+pct(Math.abs(r.safe-r.original))+'"></i>'+
+      '<i class="marker soft" style="left:'+pct(r.safe)+'"></i><i class="marker" style="left:'+pct(r.original)+'"></i></div>'+
+      '<span class="val strong">'+mob('三个 5')+pct(r.original)+'</span><span class="val bad">'+mob('最稳叫法')+pct(r.safe)+'</span>'+
+      '<span class="band '+color(r.delta)+'"><b>'+signed(r.delta[0])+'</b><small>'+ci(r.delta)+'</small></span></div>';
+    add('transfer','<h2>喊三个 5，换个对手呢？</h2>'+
+      '<p class="intro">'+observation+' 对方愿不愿意开，以及继续时怎样叫，都会改变这一步的价值。</p>'+
+      '<figure class="topic"><div class="topline"><h3>两种首叫的终局胜率</h3><div class="legend">'+leg('','三个 5')+leg('soft','最稳叫法')+'</div>'+
+      '<div class="switch" aria-label="对手排序"><button aria-pressed="true" data-sort="0">按对手</button><button aria-pressed="false" data-sort="1">按胜率差</button></div></div>'+
+      '<div class="trow col"><span>后手策略</span><span>立即开骰</span>'+axis('0%','50%','100%')+'<span>三个 5</span><span>最稳叫法</span><span>差值及 95% 区间</span></div>'+
+      '<div id="transfer-rows">'+data.map(row).join('')+'</div>'+
+      '<figcaption class="fine">立即开骰指看到「三个 5」后直接开的比例。差值用原叫减去最稳叫法，以百分点计。最稳指按当前手牌，若被强制开，最容易成立的合法叫法。对手名称中的百分数是开骰阈值。</figcaption></figure>'+
+      '<p class="observation"><span>对阵“'+modelName(top.rival)+'”时，模型喊「三个 5」的终局胜率为 <b>'+pct(top.original)+'</b>。'+
+      (top.original_called===0?'这批重放里，对方一次都没有立即开。样本中未观察到开骰，并不代表策略绝不会开。':'对方有 '+pct(top.original_called)+' 的机会立即开骰。')+'</span></p>'+
+      '<p class="footnote">这是事后追加的实验。按可看本局全部叫骰的模型（'+modelName(base.rival)+'）手中没有 1 和 5、且首叫「三个 5」的条件分布，重新抽取 '+fmt(D.transferN)+' 组牌。两条分支使用相同的手牌和随机数，之后双方按各自策略继续。后手看不到先手的牌，也不知道本次分析挑选了哪些局面。</p>','首叫复测');
+    document.querySelectorAll('[data-sort]').forEach(btn=>btn.onclick=()=>{
+      document.querySelectorAll('[data-sort]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+      const rows=btn.dataset.sort==='1'?[...data].sort((a,b)=>b.delta[0]-a.delta[0]):data;
+      document.querySelector('#transfer-rows').innerHTML=rows.map(row).join('');
+    });
+  }
+
+  if(D.bluff.length){
+    const data=D.bluff,a=extent(data.map(r=>r.delta));
+    const positive=data.filter(r=>r.delta[1]>0),negative=data.filter(r=>r.delta[2]<0);
+    const obs=positive.length===data.length?'本批能看到本局全部叫骰的模型在各自的自战分布中，冒险叫法的平均收益都为正。它只衡量对这些固定策略的效果，不能据此推断模型有欺骗意图。':positive.length&&negative.length?'不同训练种子的收益方向相反。即使同样是低成立率的叫法，收益也会随学到的策略改变。':
+      '这些对照只能检验冒险行为是否给这套策略带来收益，不能从行为推断模型有欺骗意图。';
+    add('risk','<h2>其他冒险叫法也有用吗？</h2>'+
+      '<p class="intro">我们把一种选择预先定义为“主动冒险”。假设对手一定开，这次叫骰的成立率低于 25%，而且当时有把握更大的合法叫法。每个训练种子各自重放 '+fmt(D.bluffGames)+' 盘自战中的这些决策。</p>'+
+      '<figure class="topic"><div class="topline"><h3>冒险叫法比最稳叫法多赢多少</h3><span class="hint">终局胜率差，单位为百分点</span></div>'+
+      '<div class="forest col"><span>训练种子</span><span>候选次数</span>'+scale(a)+'<span>差值</span><span>95% 区间</span></div>'+
+      data.map(r=>'<div class="forest"><span><b>种子 '+r.seed+'</b></span><span>'+fmt(r.nodes)+' 次</span>'+chartInterval(r.delta,a)+'<span class="'+color(r.delta)+'"><b>'+signed(r.delta[0])+'</b></span><span>'+mob('95% 区间')+ci(r.delta)+'</span></div>').join('')+
+      '<figcaption class="fine">中线是零，右侧代表冒险叫法更有利。点为配对胜率差，线为按整盘重采样的区间。每次根据对手选择该叫法的概率更新其手牌权重，再共享手牌与随机数重放。各模型遇到的局面不同。</figcaption></figure>'+
+      '<p class="observation"><span>'+obs+'</span></p>');
+  }
+
+  if(D.history.length){
+    const data=D.history,a=extent(data.map(r=>r.diff));
+    const avg=data.reduce((s,r)=>s+r.diff[0],0)/data.length;
+    const smallest=data.reduce((a,b)=>Math.abs(a.diff[0])<Math.abs(b.diff[0])?a:b);
+    const largest=data.reduce((a,b)=>Math.abs(a.diff[0])>Math.abs(b.diff[0])?a:b);
+    const detail=smallest===largest?'': '种子 '+largest.seed+' 的差为 '+signed(largest.diff[0])+' 个百分点，种子 '+smallest.seed+' 的差为 '+signed(smallest.diff[0])+' 个百分点。';
+    add('history','<h2>多看几次叫骰记录，胜率会提高吗？</h2>'+
+      '<p class="intro">双方每次叫骰都算一次，新一局重新计数。三组都知道自己的骰子和 1 点是否万能。网络和训练预算相同，只改变能看到的叫骰记录。按种子等权平均，看本局全部叫骰的模型比只看最近 1 次的模型<strong>'+cmp(avg)+'</strong>。</p>'+
+      '<figure class="topic"><div class="topline"><h3>三组模型的终局胜率</h3><span class="hint">差值为「本局全部叫骰」胜率减去「最近 1 次叫骰」胜率，单位为百分点</span></div>'+
+      '<div class="forest history col"><span>训练种子</span><span>本局全部叫骰</span><span>最近 2 次叫骰</span><span>最近 1 次叫骰</span>'+scale(a)+'<span>差值</span><span>95% 区间</span></div>'+
+      data.map(r=>'<div class="forest history"><span><b>种子 '+r.seed+'</b></span>'+rate(r.full,'本局全部叫骰')+rate(r.two,'最近 2 次叫骰')+rate(r.last,'最近 1 次叫骰')+chartInterval(r.diff,a)+'<span class="'+color(r.diff)+'"><b>'+signed(r.diff[0])+'</b></span><span>'+mob('95% 区间')+ci(r.diff)+'</span></div>').join('')+
+      '<figcaption class="fine">表中是修订后补测结果。对手按上一次叫骰的先验成立率决定是否开骰，阈值分别为 15% 和 69%。同一组手牌交换先后手重赛，再对两个对手的胜率等权平均。</figcaption></figure>'+
+      '<div class="comparison"><div><h3>别让均值盖住训练差异</h3><p>'+detail+'不同初始化下，学习结果会变化。单靠固定模型上大量重复对局，还不足以断定多看叫骰记录总会有利。</p></div>'+
+      '<aside class="correction"><h3>为什么要补测？</h3><p>原计划用 23% 和 69% 两个对手检验泛化。但未知骰子只有五颗，可取的概率不连续。23% 与训练用的 50% 在这里总会做出同样决策。保留原记录后，我们换用新牌组，把 23% 改为 15%。</p></aside></div>','叫骰记录');
+  }
+
+  if(D.responses.length){
+    const data=D.responses,min=Math.min(...data.map(r=>r.mean)),max=Math.max(...data.map(r=>r.mean));
+    add('response','<h2>如果对手事先研究过这套策略</h2>'+
+      '<p class="intro">让对手知道模型在各种局面下的行动概率，却看不到模型的真实手牌。它最多只叫一次，若模型再加叫，就必须开。即使这样限制它，按两种座位平均，它对各模型的胜率仍有 <strong>'+pct(min)+' 至 '+pct(max)+'</strong>。</p>'+
+      '<figure class="topic"><div class="topline"><h3>针对性对手的胜率</h3><span class="hint">数值越高，表中模型越容易被针对</span></div>'+
+      '<div class="response col"><span>受测模型</span><span>对手先手</span><span>对手后手</span>'+axis('0%','50%','100%')+'<span>平均</span></div>'+
+      data.map(r=>'<div class="response"><span><b>'+modelName(r.model)+'</b></span>'+rate(r.first,'对手先手')+rate(r.second,'对手后手')+meter(r.mean)+'<span><b>'+pct(r.mean)+'</b></span></div>').join('')+
+      '<figcaption class="fine">枚举手牌、叫法和模型回应，在这个受限策略集合内选最有利的动作。结果给出了对手可达到的下界。允许更多次加叫，可能找到更强的回应。</figcaption></figure>'+
+      '<p class="observation"><span>一个策略能赢固定的概率型对手，同时也可能留下容易预测的习惯。这里测量的是这些习惯能被利用到什么程度，不能据此宣称已经求得纳什均衡。</span></p>','针对性对手');
+  }
+  if(D.micro.length){
+    const data=D.micro;
+    add('micro','<h2>缩小游戏，算清先后手的影响</h2>'+
+      '<p class="intro">把每人的骰子减到一颗，允许从一个起叫。此时可以枚举整局博弈，用线性规划求双方均衡时的先手胜率。这样就有了一个可以独立核验算法的小型对照。</p>'+
+      '<figure class="topic"><div class="topline"><h3>微型游戏中的先手均衡胜率</h3></div>'+
+      '<div class="t4row micro col"><span>单颗骰子面数</span><span>无万能</span><span>始终万能</span><span>叫 1 后取消</span></div>'+
+      data.map(r=>'<div class="t4row micro"><span><b>'+r.faces+' 面骰</b></span>'+valueCell(r.none,'无万能')+valueCell(r.always,'始终万能')+valueCell(r.cancel,'叫 1 后取消')+'</div>').join('')+
+      '<figcaption class="fine">深绿色表示先手占优，橙色表示后手占优。这里的均衡值只对应微型规则，不能代入游戏桌上的双人五骰对局。</figcaption></figure>',D.gpu.length?'':'规则对照');
+  }
+  if(D.gpu.length){
+    const data=D.gpu;
+    const byProb=data.map(r=>r.prob);
+    const triggered=data.filter(r=>Number.isInteger(r.trigger)&&Number.isInteger(r.flip));
+    const effect=triggered.length?'<figure class="topic"><div class="topline"><h3>锁定同一模型，只切换万能规则</h3><span class="hint">每个模型 '+fmt(D.triggerN)+' 组配对自战</span></div>'+
+      '<p class="intro">分别按“始终万能”和“叫 1 后取消”重放相同的一组牌。模型权重与动作采样的随机数都不变，只切换结算规则和模型可见的万能状态。只有叫过 1，两套规则才可能分岔。</p>'+
+      '<div class="t4row trigger col"><span>模型原训练规则</span><span>叫过 1 的局数</span><span>赢家改变的局数</span><span>占全部配对比例</span></div>'+
+      triggered.map(r=>'<div class="t4row trigger"><span><b>'+safe(r.name)+'</b></span><span class="val">'+mob('叫过 1')+fmt(r.trigger)+' 局</span><span class="val">'+mob('赢家改变')+fmt(r.flip)+' 局</span><span class="val">'+mob('占全部配对')+pct(r.flip/D.triggerN,3)+'</span></div>').join('')+
+      '<figcaption class="fine">每行都比较同一对规则。行名仅指模型原先在哪里训练。重训还会改变模型权重和叫骰习惯，所以不同训练结果之间的差距不能直接归因于规则本身。</figcaption></figure>':'';
+
+    const d=Math.max(...byProb)-Math.min(...byProb);
+    add('rules','<h2>改变万能骰规则，重新训练</h2>'+
+      '<p class="intro">把 1 设为普通点数、始终万能，或一旦叫过 1 就取消万能。每种规则都在 Colab T4 上重新训练 '+fmt(D.gpuTrain)+' 局，再按训练时的规则对战。'+
+      (data.length>1?'面对 50% 阈值的对手，最高与最低胜率之间相差 <strong>'+pp(d)+'</strong>。':'')+'</p>'+
+      '<figure class="topic"><div class="topline"><h3>各规则下，重新训练后取得的胜率</h3><span class="hint">每种对手各 '+fmt(D.gpuPairs)+' 组牌，交换先后手</span></div>'+
+      '<div class="t4row col"><span>规则</span><span>信任型 15%</span><span>概率型 50%</span><span>怀疑型 69%</span><span>平均行动数</span></div>'+
+      data.map(r=>'<div class="t4row"><span><b>'+safe(r.name)+'</b></span>'+valueCell(r.patient,'信任型 15%')+valueCell(r.prob,'概率型 50%')+valueCell(r.skeptic,'怀疑型 69%')+'<span>'+mob('平均行动数')+r.turns.toFixed(2)+' 步</span></div>').join('')+
+      '<figcaption class="fine">平均行动数统计双方对战中的叫骰和开骰次数，只取对 50% 阈值策略的对局。不同规则会同时改变模型与固定对手的决策。此处每种规则只训练一个种子，不能推断原策略跨规则迁移的能力。</figcaption></figure>'+effect,'规则对照');
+  }
+  if(D.gpuBench.length){
+    const data=D.gpuBench;
+    const max=Math.max(...data.flatMap(r=>[r.cpu,r.gpu]));
+    const batches=r=>'<div class="batch" aria-hidden="true">'+[r.cpu,r.gpu].map(n=>'<b><i style="width:'+pct(n/max)+'"></i></b>').join('')+'</div>';
+    add('compute','<h2>训练吞吐量随批次大小怎样变化？</h2>'+
+      '<figure class="topic"><div class="topline"><h3>每秒完成的对局数</h3><div class="legend">'+leg('cpu','本机 CPU')+leg('','Colab T4')+'</div></div>'+
+      '<div class="speed col"><span>并行局数</span><span>本机 CPU</span><span>Colab T4</span><span></span><span>T4 / CPU</span></div>'+
+      data.map(r=>'<div class="speed"><span><b>'+fmt(r.batch)+' 局</b></span><span class="val">'+mob('本机 CPU')+fmt(r.cpu)+'</span><span class="val">'+mob('Colab T4')+fmt(r.gpu)+'</span>'+batches(r)+'<span><b>'+(r.gpu/r.cpu).toFixed(2)+'×</b></span></div>').join('')+
+      '<figcaption class="fine">条长采用统一刻度。倍率取 T4 每秒局数除以本机 CPU 每秒局数。测试包含不同主机和运行环境，未隔离单独的硬件效应。</figcaption></figure>');
+  }
+})();
+</script>
+</body>
+</html>

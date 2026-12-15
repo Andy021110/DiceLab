@@ -1,0 +1,209 @@
+{
+  "schema": "dicelab.league.1",
+  "season": "demo-02",
+  "demo": true,
+  "gamesPerOpponent": 100,
+  "previous": "card-32dc09eafa964c80",
+  "champion": "card-32dc09eafa964c80",
+  "commitment": "2e0cafcf77bd2d51d8a0b5ae54e5e517a3837b2c1b3eb0c13335fe68406901c7",
+  "verified": true,
+  "rows": [
+    {
+      "project": "card-32dc09eafa964c80",
+      "version": 1,
+      "digest": "32dc09eafa964c80c5598a85d5c29f743be44e40e09b14f6cfbdf428529fd757",
+      "experiment": "E0001",
+      "proof": "01eb7b46e8d8e026df86f3922a77fa68559914984908eb003e4f452822da3975",
+      "budget": 1000000,
+      "used": 100,
+      "cardName": "谨慎开骰",
+      "cardVersion": 1,
+      "results": [
+        {
+          "opponent": "盲测 A",
+          "kind": "hidden",
+          "hash": "bcf4acbdb54578ae406e3d0a8d4962948705867e9c0b1e9203e0c2d19f0950b0",
+          "games": 100,
+          "wins": 51,
+          "firstWins": 22,
+          "secondWins": 29,
+          "example": {
+            "seat": 0,
+            "winner": 0,
+            "actions": [
+              16,
+              29,
+              0
+            ]
+          }
+        },
+        {
+          "opponent": "盲测 B",
+          "kind": "hidden",
+          "hash": "8d106e90a8422f648ed31a8f19a16c1d78a111f93c7e17a7056f02aaf5b99916",
+          "games": 100,
+          "wins": 52,
+          "firstWins": 28,
+          "secondWins": 24,
+          "example": {
+            "seat": 1,
+            "winner": 1,
+            "actions": [
+              16,
+              17,
+              18,
+              23,
+              24,
+              29,
+              30,
+              0
+            ]
+          }
+        }
+      ],
+      "games": 200,
+      "wins": 103,
+      "rank": 1
+    },
+    {
+      "project": "switch-study",
+      "version": 2,
+      "digest": "ce8e92ab2cb0a3e7a4a8eb075fe7f7fafd8d4816d312f473258fcc6b9e149cf8",
+      "experiment": "E0005",
+      "proof": "4b75946eb01e3156c0f9b76feb9ff4f1ca06424bc7f3ce7a3b8d2d5ae0d54e22",
+      "budget": 1000000,
+      "used": 36000,
+      "results": [
+        {
+          "opponent": "盲测 A",
+          "kind": "hidden",
+          "hash": "ba5880ec445db023272dec66d1400198678af057eda7343528c18643e3f5bc21",
+          "games": 100,
+          "wins": 46,
+          "firstWins": 21,
+          "secondWins": 25,
+          "example": {
+            "seat": 0,
+            "winner": 0,
+            "actions": [
+              19,
+              25,
+              0
+            ]
+          }
+        },
+        {
+          "opponent": "盲测 B",
+          "kind": "hidden",
+          "hash": "ce0fa47037a513aadaed15e9a336976cc65e78445066412d4c047c79f33fc1e6",
+          "games": 100,
+          "wins": 50,
+          "firstWins": 27,
+          "secondWins": 23,
+          "example": {
+            "seat": 1,
+            "winner": 1,
+            "actions": [
+              16,
+              19,
+              0
+            ]
+          }
+        },
+        {
+          "opponent": "上届冠军 · card-32dc09eafa964c80",
+          "kind": "champion",
+          "hash": "887096e7bf2c776f02c1170df3bec3970448eccc91be0fd0f12190342a6dd375",
+          "games": 100,
+          "wins": 47,
+          "firstWins": 26,
+          "secondWins": 21,
+          "example": {
+            "seat": 1,
+            "winner": 1,
+            "actions": [
+              18,
+              19,
+              0
+            ]
+          }
+        }
+      ],
+      "games": 200,
+      "wins": 96,
+      "rank": 2
+    },
+    {
+      "project": "card-03323a67d25003bb",
+      "version": 1,
+      "digest": "03323a67d25003bb6c0baf87d24e821ef9a8399e899ad662ff6f1784f48ae416",
+      "experiment": "E0001",
+      "proof": "da779f80b0986991ad9d994f7bf656a7ee283d08488160f01fd9f89c72b7cf38",
+      "budget": 1000000,
+      "used": 100,
+      "cardName": "先叫 3 个 5",
+      "cardVersion": 1,
+      "results": [
+        {
+          "opponent": "盲测 A",
+          "kind": "hidden",
+          "hash": "1ca1fbcade5d2d698bdd2814be2b17873c17f4211c3012f60c6568efecf911a1",
+          "games": 100,
+          "wins": 35,
+          "firstWins": 15,
+          "secondWins": 20,
+          "example": {
+            "seat": 0,
+            "winner": 0,
+            "actions": [
+              17,
+              29,
+              0
+            ]
+          }
+        },
+        {
+          "opponent": "盲测 B",
+          "kind": "hidden",
+          "hash": "38978f7f84fbe3691a23221c8fc77ea1a3be8522f2bef2e767a977aab88519b4",
+          "games": 100,
+          "wins": 32,
+          "firstWins": 14,
+          "secondWins": 18,
+          "example": {
+            "seat": 1,
+            "winner": 1,
+            "actions": [
+              16,
+              17,
+              18,
+              23,
+              24,
+              0
+            ]
+          }
+        },
+        {
+          "opponent": "上届冠军 · card-32dc09eafa964c80",
+          "kind": "champion",
+          "hash": "4387dc86deb2f2cef7ccaa598e8b127dfe9ebded79850aea95599dba77c8f926",
+          "games": 100,
+          "wins": 34,
+          "firstWins": 20,
+          "secondWins": 14,
+          "example": {
+            "seat": 1,
+            "winner": 1,
+            "actions": [
+              18,
+              0
+            ]
+          }
+        }
+      ],
+      "games": 200,
+      "wins": 67,
+      "rank": 3
+    }
+  ]
+}

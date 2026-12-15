@@ -1,0 +1,14 @@
+{
+  "full-17": {
+    "source_sha256": "1b7a0aaa727e5114643bdef631e6ab64be7b14b040d6d34339bd8ba2415170ed",
+    "archive_sha256": "7f00d453fc2f9275f607e298e45d60db29834793f7a0353476cb28819e927c97"
+  },
+  "full-29": {
+    "source_sha256": "a73d2369bc27fcf59817f96152204b36341b410e87f0d9145c406afbe79ec99d",
+    "archive_sha256": "d20717d7ebc0fb9806c34e8535e1e2714c860e91a6fdc910d68eea0187c42346"
+  },
+  "full-43": {
+    "source_sha256": "ec0e6bfd66f2952dc8cb36d013ceb8ab28ac9706cbb1a6279db5fdd430e83169",
+    "archive_sha256": "8de056f2a659047ef2c31d0ecf6124f596afd43bb18c4b5d74c454146c62da50"
+  }
+}

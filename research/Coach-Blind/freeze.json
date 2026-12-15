@@ -1,0 +1,17 @@
+{
+  "sealedAt": "2026-12-15T08:10:10.540Z",
+  "node": "v24.15.0",
+  "hashes": {
+    "plan.md": "d155c6179dbdbe7c727fce22d36b899deab49bb7d56456729867640c15975791",
+    "opponents.cjs": "0abee046730726018fdf7ee661695e8f05d16e435dba0b3dd7177ef3290a54cf",
+    "evaluate.cjs": "13f3194b7746239361040b289def15b8b25f5137557e98c80d1bd6ac7245d5e5",
+    "verify.py": "4bc8ae2781f93ac02ead056ec1e18f62669a60f094d13f13465ec4a8cb86346b",
+    "../../web/data.js": "b89fd7e50560908c6e31c839817c712fba65210082d8dd8598b2a9eef0af7f2f",
+    "../../web/engine.js": "235ce20ce6eb31b4cc0eff84a6a1878c546600070b74b018cfad8c96eb0c395b",
+    "../../web/table-engine.js": "a1b50cddc5857505ae6791dba030017b5492ccc2f73c508e278565a900a9b332",
+    "../../web/reader-data.js": "f8e10badc0f925625e9a77327150a245216dd8c8e6593297ee015361c1dd0b0e",
+    "../../web/robust.js": "99913245ffa9f88253d0b2317244e65c9dd3a09a5f34c3f16b34c7160be24e38",
+    "../../web/net-coach.js": "b60d927b18b526aebd9f0307167214accf6968f24db7be11d8be1d3668402ce8",
+    "../../web/coaches.js": "c87abb928ed2161a7b3f579372808303be7ec141916b5fea87a8eca4080822fc"
+  }
+}

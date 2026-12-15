@@ -1,0 +1,13 @@
+{
+  "version":"design-1",
+  "status":"allocation_only",
+  "research_games":1000000,
+  "evaluation_games":1000000,
+  "groups":[
+    {"type":"familiar_fixed","series":40,"games_per_series":5000},
+    {"type":"unseen_fixed","series":40,"games_per_series":5000},
+    {"type":"switch","series":40,"games_per_series":5000},
+    {"type":"disguised","series":40,"games_per_series":5000},
+    {"type":"adaptive","series":40,"games_per_series":5000}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "ids": [
+    "full-17",
+    "two-17",
+    "last-17",
+    "full-29",
+    "two-29",
+    "last-29",
+    "full-43",
+    "two-43",
+    "last-43",
+    "full-17-s100",
+    "full-17-s400",
+    "full-17-s1200",
+    "coach-net",
+    "coach-guard",
+    "coach-read",
+    "coach-scout"
+  ],
+  "seed": 184632917,
+  "series": 1000,
+  "size": 100,
+  "chunk": 20,
+  "sha256": {
+    "play.cjs": "88911812dfba913b196307da6bca6bbf8706404a1a016356d5dbd49a181aee9f",
+    "../../web/data.js": "b89fd7e50560908c6e31c839817c712fba65210082d8dd8598b2a9eef0af7f2f",
+    "../../web/engine.js": "235ce20ce6eb31b4cc0eff84a6a1878c546600070b74b018cfad8c96eb0c395b",
+    "../../web/table-engine.js": "a1b50cddc5857505ae6791dba030017b5492ccc2f73c508e278565a900a9b332",
+    "../../web/reader-data.js": "f8e10badc0f925625e9a77327150a245216dd8c8e6593297ee015361c1dd0b0e",
+    "../../web/robust.js": "99913245ffa9f88253d0b2317244e65c9dd3a09a5f34c3f16b34c7160be24e38",
+    "../../web/net-coach.js": "b60d927b18b526aebd9f0307167214accf6968f24db7be11d8be1d3668402ce8",
+    "../../web/coaches.js": "c87abb928ed2161a7b3f579372808303be7ec141916b5fea87a8eca4080822fc",
+    "../../web/transfer.js": "1985fdfa42f7bdd01dc3c20b736e24d7fa1ebe78dfd7d2934b2efd6e432f136f",
+    "../../web/coach-current.js": "a00068ac6f6d4d7b9f12ca4ccd3209320b01e0e71b9231185a630cd523cb7b3e"
+  }
+}

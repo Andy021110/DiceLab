@@ -1,0 +1,37 @@
+{
+  "schema": "dicelab.league.1",
+  "season": "demo-01",
+  "demo": true,
+  "games": 100,
+  "entries": [
+    {
+      "project": "card-3e6899d9cc31619f",
+      "version": 1,
+      "digest": "3e6899d9cc31619f7411e3054f1ddc14bb1d2efa872c3197311acc5502b7d447",
+      "experiment": "E0001",
+      "proof": "824fbd2ec9071fd85d2ebd04e25188f4d9690047febb4ea98992f1d2c66858a8",
+      "budget": 1000000,
+      "used": 100,
+      "cardName": "只叫 4 个 1",
+      "cardVersion": 1
+    },
+    {
+      "project": "card-32dc09eafa964c80",
+      "version": 1,
+      "digest": "32dc09eafa964c80c5598a85d5c29f743be44e40e09b14f6cfbdf428529fd757",
+      "experiment": "E0001",
+      "proof": "01eb7b46e8d8e026df86f3922a77fa68559914984908eb003e4f452822da3975",
+      "budget": 1000000,
+      "used": 100,
+      "cardName": "谨慎开骰",
+      "cardVersion": 1
+    }
+  ],
+  "previous": null,
+  "nonce": "d99fbfb7e8065e4ef91a8850667c06dd4bdad48676b753505d376ea5fe9d345c",
+  "hidden": [
+    "47b99f9f72f9bb1f7fb6d54e16c139f9555d2b1a26ff3d8765d040b71a33a0a2",
+    "99bff73a5f25acfdbc37dd5e37efaf276ac87edbe4dcb06a88145bbd210fecfb"
+  ],
+  "runner": "2655ad5df6af2bcbefafb8a1d5883a65e07f118f980908b12d2358caaebf823c"
+}

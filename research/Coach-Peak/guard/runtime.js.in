@@ -1,0 +1,64 @@
+// Best response to the frozen Guard. The only inputs are our own five dice
+// and public bids. No simulated or observed private opponent data are used.
+window.PeakGuard=(()=>{
+  'use strict';
+  const packed='@@TABLE@@';
+  let table;
+  function decode(){
+    const raw=atob(packed);
+    let p=0;
+    function next(){
+      let n=0, shift=0, b;
+      do{b=raw.charCodeAt(p++);n+=(b&127)<<shift;shift+=7;}while(b&128);
+      return n;
+    }
+    const n=next(), m=next(), edges=next(), roots=new Uint32Array(504);
+    const key=new Map();
+    for(let a=1;a<=6;a++)for(let b=a;b<=6;b++)for(let c=b;c<=6;c++)for(let d=c;d<=6;d++)for(let e=d;e<=6;e++){
+      const i=key.size*2;
+      key.set(a*10000+b*1000+c*100+d*10+e,i);
+      roots[i]=next();roots[i+1]=next();
+    }
+    const shape=[];
+    for(let i=0;i<m;i++){
+      const count=next();
+      shape.push(Uint8Array.from({length:count},next));
+    }
+    const action=new Uint8Array(n), base=new Uint32Array(n+1);
+    const reply=new Uint8Array(edges), child=new Uint32Array(edges);
+    let e=0;
+    for(let i=0;i<n;i++){
+      const s=shape[next()];
+      action[i]=s[0];base[i]=e;
+      for(let j=1;j<s.length;j++){
+        reply[e]=s[j];child[e++]=next();
+      }
+    }
+    base[n]=e;
+    if(e!==edges||p!==raw.length)throw Error('守衡对策表数据不完整');
+    return {key,roots,action,base,reply,child};
+  }
+  function choose(hand,h){
+    if(hand.length!==5||h.length>48)return null;
+    let k=0;
+    for(const d of Array.from(hand).sort((a,b)=>a-b)){
+      if(!Number.isInteger(d)||d<1||d>6)return null;
+      k=10*k+d;
+    }
+    const {key,roots,action,base,reply,child}=table||(table=decode());
+    const second=h.length&1;
+    let at=roots[key.get(k)+second];
+    for(let i=0;i<h.length;){
+      if(i||!second){
+        if(!action[at]||h[i++]!==action[at])return null;
+      }
+      const b=h[i++],end=base[at+1];
+      let j=base[at];
+      while(j<end&&reply[j]!==b)j++;
+      if(j===end)return null;
+      at=child[j];
+    }
+    return action[at];
+  }
+  return Object.freeze({choose});
+})();

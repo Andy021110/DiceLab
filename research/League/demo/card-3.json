@@ -1,0 +1,11 @@
+{
+  "schema": "dicelab.card.1",
+  "name": "先叫 3 个 5",
+  "version": 1,
+  "card": {
+    "bid": 17,
+    "threshold": 0.67,
+    "only": false
+  },
+  "frozen": true
+}

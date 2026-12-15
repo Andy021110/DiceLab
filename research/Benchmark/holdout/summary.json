@@ -1,0 +1,15 @@
+{
+  "nOpponents": 3,
+  "gamesPerVersion": 49152,
+  "seriesPerOpponent": 256,
+  "rounds": 64,
+  "oldWins": 28517,
+  "newWins": 27386,
+  "oldPct": 58.017985,
+  "newPct": 55.71696,
+  "delta": -2.301025,
+  "lo": -2.671379,
+  "hi": -1.930672,
+  "commitmentSHA256": "90e7b2d1d1cce41216d6973794681235690ee51ff92f717b733782f6b4ab09d5",
+  "traceSHA256": "9e60f328304a08c146664f6a37cbbccc27ab0e2d3d886cdf00df77187d6c9969"
+}

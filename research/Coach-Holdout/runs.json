@@ -1,0 +1,16 @@
+{
+  "seal": "22f3446b2314d6c8c9d0c43eed9a53d6d1b52e60843083cf96195b485c589407",
+  "hashes": {
+    "runs/full-17.csv.gz": "a5479f2635a964852b9bbc663f2924a39cdcb07058a63f335b35894a9e12d71a",
+    "runs/full-29.csv.gz": "bae574866aa483913c5ef1f81f0d02035c6be33d7da85ab78a5530755d68b2e8",
+    "runs/trust.csv.gz": "71697355227559057cfdb124b0fc63c60a858432f929075df33890e39ba4aa46",
+    "runs/probability.csv.gz": "ce3067f0ec57b5a48c386700fd3f1e4a52caed4f1235bbf5e688c44a93826f06",
+    "runs/skeptic.csv.gz": "a77e1b6f4e201d659d2ecddd598a1d12e1e29112d1cde75c955d6da4abb9a346",
+    "runs/coach-read.csv.gz": "b07f9c2d45f05ed0bfb6d3746e5bf19c42e7437471b25f1d99a955edb94b5dc6",
+    "runs/coach-scout.csv.gz": "40b262b6a5cbf879f1479592321393d0c4901922cb56f11d95aee45deeda4bb0",
+    "runs/coach-guard.csv.gz": "b0d30bf5f7449e7ed8aa9d981bb1339d819c9fca630c0d16b776b78fdd3a6087",
+    "runs/coach-net.csv.gz": "015df029a7566d56fe1012908139c5258b5755efb26e01e2d42ad7b140394f43",
+    "runs/v2-read.csv.gz": "9978138117a919299645fa89b0cf52425a9ae7e49eeae5be6a5ed7343f17d29d",
+    "runs/v2-scout.csv.gz": "96aeda9f041e1ea8fef7c34007eda6f5f9b8b53e25859bb0daac80aa762e6a75"
+  }
+}

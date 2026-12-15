@@ -1,0 +1,11 @@
+{
+  "schema": "dicelab.card.1",
+  "name": "谨慎开骰",
+  "version": 1,
+  "card": {
+    "bid": null,
+    "threshold": 0.4,
+    "only": false
+  },
+  "frozen": true
+}

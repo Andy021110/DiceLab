@@ -1,0 +1,244 @@
+{
+  "live-fixed": [
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 1,
+      "mode": "static",
+      "description": "先手叫 4 个 1",
+      "wins": 35,
+      "firstHalf": 33,
+      "secondHalf": 2,
+      "digest": "1c7dbf5b675f52ba4ffa19cec2d7960ae0739141a11bd3ad41d6f47e93f849ff",
+      "sample": {
+        "game": 1,
+        "actions": [
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 19,
+            "move": "叫 4 个 1"
+          },
+          {
+            "player": "陪练",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰不成立，开骰者赢。"
+      }
+    }
+  ],
+  "live-adaptive": [
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 1,
+      "mode": "adaptive",
+      "description": "最多记 80 局",
+      "wins": 46,
+      "firstHalf": 29,
+      "secondHalf": 17,
+      "digest": "10c5ac3a598864486096c753765ea200ad0b7c828fe9409ca2feee7b53c23ea6",
+      "sample": {
+        "game": 3,
+        "actions": [
+          {
+            "player": "我方",
+            "action": 14,
+            "move": "叫 3 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 20,
+            "move": "叫 4 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 24,
+            "move": "叫 4 个 6"
+          },
+          {
+            "player": "我方",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰成立，叫骰者赢。"
+      }
+    }
+  ],
+  "research-fixed": [
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 1,
+      "mode": "static",
+      "description": "先手叫 4 个 1",
+      "wins": 35,
+      "firstHalf": 33,
+      "secondHalf": 2,
+      "digest": "1c7dbf5b675f52ba4ffa19cec2d7960ae0739141a11bd3ad41d6f47e93f849ff",
+      "sample": {
+        "game": 1,
+        "actions": [
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 19,
+            "move": "叫 4 个 1"
+          },
+          {
+            "player": "陪练",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰不成立，开骰者赢。"
+      }
+    },
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 2,
+      "mode": "static",
+      "description": "先手改叫 3 个 5",
+      "wins": 22,
+      "firstHalf": 19,
+      "secondHalf": 3,
+      "digest": "d50fcee41725e5ead9fcc0d9c048ca7d433e13dec49d2fd0546801acf820dc47",
+      "sample": {
+        "game": 1,
+        "actions": [
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 19,
+            "move": "叫 4 个 1"
+          },
+          {
+            "player": "陪练",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰不成立，开骰者赢。"
+      }
+    }
+  ],
+  "research-adaptive": [
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 1,
+      "mode": "adaptive",
+      "description": "最多记 80 局",
+      "wins": 46,
+      "firstHalf": 29,
+      "secondHalf": 17,
+      "digest": "10c5ac3a598864486096c753765ea200ad0b7c828fe9409ca2feee7b53c23ea6",
+      "sample": {
+        "game": 3,
+        "actions": [
+          {
+            "player": "我方",
+            "action": 14,
+            "move": "叫 3 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 20,
+            "move": "叫 4 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 24,
+            "move": "叫 4 个 6"
+          },
+          {
+            "player": "我方",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰成立，叫骰者赢。"
+      }
+    },
+    {
+      "scenario": "switch",
+      "batch": 1,
+      "games": 100,
+      "version": 2,
+      "mode": "adaptive",
+      "description": "改为最多记 20 局",
+      "wins": 44,
+      "firstHalf": 30,
+      "secondHalf": 14,
+      "digest": "9bb6049acc290008c99082f08dbdc2bd94029304665f60a05d1d97c0d5233b9c",
+      "sample": {
+        "game": 3,
+        "actions": [
+          {
+            "player": "我方",
+            "action": 14,
+            "move": "叫 3 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 17,
+            "move": "叫 3 个 5"
+          },
+          {
+            "player": "我方",
+            "action": 20,
+            "move": "叫 4 个 2"
+          },
+          {
+            "player": "陪练",
+            "action": 24,
+            "move": "叫 4 个 6"
+          },
+          {
+            "player": "我方",
+            "action": 0,
+            "move": "开骰"
+          }
+        ],
+        "won": false,
+        "reason": "最后一次叫骰成立，叫骰者赢。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiceLab · MCP 开发者手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1e58c3;--line:#dce4f0;--ink:#142e50;--bar:66px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{margin:0;background:#fff;color:#344966;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere}
+button,a{color:var(--blue);text-decoration:none}
+a:hover,.asset:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #3378dd;outline-offset:3px}
+header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:#fffffff7}
+header>div,.shell{max-width:1300px;margin:0 auto;display:flex;padding:0 42px}
+header>div{height:var(--bar);align-items:center;gap:17px;font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:-.6px;font-size:21px;font-weight:850;color:var(--ink)}
+.brand svg{width:30px}
+header b{color:#52677f;padding-left:18px;border-left:1px solid var(--line);font-weight:550}
+.back{margin-left:auto}
+#menu{display:none}
+nav{position:sticky;top:var(--bar);align-self:start;width:240px;flex:none;max-height:calc(100vh - var(--bar));overflow:auto;padding:10px 20px 52px 0;border-right:1px solid var(--line)}
+nav h4{color:#647997;font-size:12px;letter-spacing:1px;margin:22px 10px 6px}
+nav a{display:block;border-radius:7px;padding:5px 11px;color:#304762;font-size:14px}
+nav a[href*="_"]{font:13px/1.8 var(--mono)}
+nav a:hover{background:#f5f8fc;text-decoration:none}
+nav a.on{color:var(--blue);background:#eaf1ff;font-weight:650}
+main{min-width:0;flex:1;max-width:958px;padding:40px 20px 128px clamp(32px,5vw,76px)}
+h1,h2,h3{line-height:1.4;color:var(--ink);scroll-margin-top:calc(var(--bar) + 25px)}
+h1{font-size:34px;letter-spacing:-.75px;margin:0 0 16px}
+h1#series{padding-top:40px;margin-top:48px;border-top:3px solid var(--blue)}
+h2{font-size:24px;border-top:1px solid var(--line);padding-top:26px;margin:36px 0 16px}
+h3{font-size:18px;margin:32px 0 12px}
+p,ul,ol{margin:12px 0}li{margin:6px 0}ul,ol{padding-left:24px}
+code{font: .91em/1.65 var(--mono);color:#204e8b;background:#eff4fa;padding:2px 5px;border-radius:5px}
+h3 code{font-weight:650;color:var(--blue)}
+pre{margin:0;overflow:auto;padding:16px 18px;max-height:520px;background:#122540;color:#ecf4ff}
+pre code{color:inherit;background:none;font:13px/1.72 var(--mono);padding:0}
+.snippet{margin:16px 0;border-radius:10px;overflow:hidden}
+.cap{background:#203858;display:flex;align-items:center;justify-content:space-between;padding:7px 17px;color:#c0d4f4;font:12px/1.8 var(--mono)}
+.cap button{color:white;font:13px/1.8 system-ui}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;text-align:left}
+th,td{padding:10px 15px;vertical-align:top;min-width:96px}
+th{background:#f3f7fc;color:#19375a;font-weight:650;white-space:nowrap}
+tbody tr{border-top:1px solid #e4eaf3}
+td:first-child{min-width:135px;color:var(--ink)}
+tbody tr:hover{background:#f7faff}
+td code{word-break:normal;overflow-wrap:normal}
+details{border:1px solid #d3e0f8;background:#f5f9ff;border-radius:10px;margin:10px 0 18px;padding:10px 16px}
+summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:600}
+details pre{max-height:390px}
+details select{font:inherit;font-size:14px;background:white;border:1px solid #d3e0f8;border-radius:6px;max-width:100%;padding:5px 12px;color:var(--ink);margin-top:10px}
+@media(max-width:850px){
+:root{--bar:58px}header>div,.shell{padding:0 19px}
+header b{display:none}#menu{display:block;margin-left:auto}.back{margin-left:0}
+nav{display:none}nav.open{display:block;position:fixed;left:0;top:var(--bar);width:min(82vw,310px);padding:4px 20px 30px;background:#fff;box-shadow:8px 12px 30px #18365d20;z-index:1}
+main{padding:26px 0 80px}h1{font-size:26px}h2{font-size:21px}h3{font-size:17px}th,td{padding:9px 11px}
+table{min-width:580px}.brand{font-size:18px}.brand svg{width:25px}
+}
+@media(max-width:660px){
+ main>.table:first-of-type table,main>.table:first-of-type tbody{display:block;min-width:0}
+ main>.table:first-of-type thead{display:none}
+ main>.table:first-of-type tr{display:grid;grid-template-columns:100%;gap:4px;padding:12px 14px}
+ main>.table:first-of-type tr:first-child{border-top:0}
+ main>.table:first-of-type td{display:block;padding:0}
+ main>.table:first-of-type td:nth-child(2){order:-1;font-weight:650}
+ main>.table:first-of-type td:last-child{font-size:13px;color:#5b7494}
+}
+@media print{header,nav,.cap button{display:none}main,.shell{padding:0}pre,.table{overflow:visible;max-height:none;white-space:pre-wrap}td code{overflow-wrap:anywhere}table{min-width:0}}
+</style>
+<header><div>
+<a class="brand" href="DiceLab.html#play"><svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#518cfb" d="m20 1 18 10-18 10L2 11z"/><path fill="#2053c1" d="m2 13 17 10v18L2 31z"/><path fill="#153c95" d="m38 13-17 10v18l17-10z"/><g fill="white"><ellipse cx="20" cy="11" rx="3.5" ry="2"/><circle cx="8" cy="22" r="2"/><circle cx="13" cy="30" r="2"/><circle cx="30" cy="26" r="2"/></g></svg>DiceLab</a>
+<b>开发者文档　/　MCP 1.1</b>
+<button id="menu" aria-expanded="false" aria-controls="toc">目录</button>
+<a class="back" href="DiceLab.html#connect">返回参赛页 ↗</a>
+</div></header>
+<div class="shell"><nav id="toc" aria-label="文档目录">{{NAV}}</nav><main>{{BODY}}</main></div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+'use strict';
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const archive=JSON.parse(q('#data').textContent), json=x=>JSON.stringify(x,null,2);
+const menu=q('#menu'), nav=q('nav');
+function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+nav.onclick=()=>toggle(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+function codeBox(pre,label){
+ const wrap=document.createElement('div'),cap=document.createElement('div'),copy=document.createElement('button');
+ wrap.className='snippet';cap.className='cap';cap.textContent=label;
+ copy.textContent='复制';
+ copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='已复制'}
+   catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='已选中，请手动复制'}
+   setTimeout(()=>copy.textContent='复制',2000)
+ };
+ cap.append(copy);pre.before(wrap);wrap.append(cap,pre)
+}
+all('pre').forEach(pre=>codeBox(pre,(pre.querySelector('code')?.className||'示例').replace('language-','').toUpperCase()));
+for(const t of archive.tools.tools){
+ const h=q('#'+t.name),d=document.createElement('details'),s=document.createElement('summary'),sel=document.createElement('select'),pre=document.createElement('pre');
+ const samples=archive.examples.calls.filter(c=>c.name===t.name).sort((a,b)=>Number(a.isError)-Number(b.isError));
+ s.textContent='查看请求、实测回执和输入 Schema';d.append(s,sel,pre);
+ const options=[];
+ function add(label,data){sel.add(new Option(label,options.length));options.push(data)}
+ samples.forEach((c,i)=>{
+  const n=samples.length===1?'':' '+(i+1),suffix=c.isError?' · 错误示例':c.structuredContent.status==='preview'?' · 估算额度':'';
+  add('请求参数'+n+suffix,{name:c.name,arguments:c.arguments});
+  add('实测回执'+n+suffix,c.structuredContent)
+ });
+ add('输入 Schema',t.inputSchema);sel.setAttribute('aria-label',t.name+' 接口示例');
+ sel.onchange=()=>{pre.textContent=json(options[sel.selectedIndex]);pre.scrollTop=0};
+ sel.onchange();h.after(d);codeBox(pre,'JSON')
+}
+all('[data-save]').forEach(b=>b.onclick=()=>{
+ const a=document.createElement('a'),key=b.dataset.save;
+ a.href=URL.createObjectURL(new Blob([json(archive[key])+'\n'],{type:'application/json'}));
+ a.download=key+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+});
+const anchors=all('nav a').map(a=>[a,q(a.hash)]);
+function marker(){
+ const h=anchors.filter(([,e])=>e.getBoundingClientRect().top<120).at(-1)||anchors[0];
+ anchors.forEach(([a])=>a.classList.toggle('on',a===h[0]))
+}
+marker();window.addEventListener('scroll',marker,{passive:true});
+</script></html>

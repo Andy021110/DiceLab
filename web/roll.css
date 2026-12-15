@@ -1,0 +1,58 @@
+/* A roll and its seated hand use identical slots, edge length, and final pose. */
+.salon .place .roll-path,.salon .place .roll-path .cube{
+  animation:none;perspective:none;transform:none;transform-style:flat;
+  width:var(--edge);height:var(--edge);pointer-events:none
+}
+.salon .place .roll-path{position:relative;display:block;flex:none}
+.salon .place .roll-path::before{display:none}
+.salon .place .roll-path .cube{
+  position:absolute;inset:0;display:block;transform:var(--scatter,none);
+  opacity:var(--rest,1)
+}
+.salon .place .roll-projection{display:block;position:absolute;z-index:1;pointer-events:none}
+.salon .place .dice-row .piece{transform:var(--scatter,translateY(var(--dy,0%)) rotate(var(--tilt,0deg)))}
+.salon .place .dice-row .piece,.salon .place .rest-face{
+  --size:var(--edge);--depth:calc(.109 * var(--size));
+  border-radius:18%;background:linear-gradient(140deg,#fffef7 12%,#fff8e6 62%,#f3e6cc 89%,#e9d8b5);
+  box-shadow:
+    inset 0 calc(.013 * var(--size)) calc(.018 * var(--size)) #ffffff,
+    inset calc(-.014 * var(--size)) calc(-.033 * var(--size)) calc(.044 * var(--size)) #a081484d,
+    0 calc(.038 * var(--size)) #dfcba5,0 var(--depth) #b39b77,
+    0 calc(.14 * var(--size)) .024em #1e160e8a,
+    calc(.049 * var(--size)) calc(.163 * var(--size)) calc(.107 * var(--size)) #020b08a1,
+    calc(.117 * var(--size)) calc(.24 * var(--size)) calc(.205 * var(--size)) #05120a88
+}
+.salon .place :is(.piece,.rest-face) i{
+  background:linear-gradient(160deg,#090e17,#15242d 43%,#354d55);
+  box-shadow:inset calc(.009 * var(--size)) calc(.024 * var(--size)) calc(.025 * var(--size)) #0904048f,0 calc(.012 * var(--size)) #ffffffdd
+}
+.salon .place :is(.piece,.rest-face):is(.d1,.d4) i{background:linear-gradient(163deg,#6b0808,#b4221b 41%,#ea5841)}
+.salon .place .piece.hit{outline-offset:clamp(1px,calc(.046 * var(--size)),4px)}
+.salon .place .piece.supports::after{border-radius:21%}
+.salon .place .casting .cup-holder{
+  animation-name:peel-right;animation-timing-function:linear;
+  animation-duration:610ms;animation-fill-mode:both
+}
+.salon .place.guest .casting .cup-holder{animation-name:peel-left}
+.salon .place.guest:is(.slot-3,.slot-4,.slot-5) .casting .cup-holder{animation-name:peel-right}
+.salon .place .casting .cup-shadow{animation-duration:220ms;animation-delay:inherit;animation-fill-mode:both}
+@keyframes peel-right{
+  0%,7%{transform:none}
+  18%{transform:translate(4%,-14%) rotate(5deg)}
+  34%{transform:translate(17%,-38%) rotate(13deg)}
+  51%{transform:translate(44%,-55%) rotate(28deg);opacity:1}
+  73%{transform:translate(87%,-64%) rotate(42deg);opacity:.62}
+  100%{transform:translate(130%,-60%) rotate(59deg);opacity:0}
+}
+@keyframes peel-left{
+  0%,7%{transform:none}
+  18%{transform:translate(-4%,-14%) rotate(-5deg)}
+  34%{transform:translate(-17%,-38%) rotate(-13deg)}
+  51%{transform:translate(-44%,-55%) rotate(-28deg);opacity:1}
+  73%{transform:translate(-87%,-64%) rotate(-42deg);opacity:.62}
+  100%{transform:translate(-130%,-60%) rotate(-59deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .salon .place .casting .cup-holder,.salon .place .roll-projection{display:none}
+  .salon .place .roll-path .cube{opacity:1}
+}

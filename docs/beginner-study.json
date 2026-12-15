@@ -1,0 +1,210 @@
+[
+  {
+    "seed": 7129,
+    "games": 100,
+    "opponent": "full-29",
+    "fours": {
+      "card": {
+        "bid": 19,
+        "threshold": 0.5,
+        "only": true
+      },
+      "opponent": "full-29",
+      "seed": 7129,
+      "games": 100,
+      "wins": 84,
+      "rate": 0.84,
+      "firstWins": 43,
+      "secondWins": 41,
+      "lo": 0.7586553013405298,
+      "hi": 0.9213446986594701,
+      "se": 0.041502397275239855,
+      "method": "paired-normal",
+      "immediateChallenges": 0
+    },
+    "normal": {
+      "card": {
+        "bid": null,
+        "threshold": 0.5,
+        "only": false
+      },
+      "opponent": "full-29",
+      "seed": 7129,
+      "games": 100,
+      "wins": 31,
+      "rate": 0.31,
+      "firstWins": 13,
+      "secondWins": 18,
+      "lo": 0.23135039733094645,
+      "hi": 0.3886496026690536,
+      "se": 0.040127348300537526,
+      "method": "paired-normal",
+      "immediateChallenges": 0
+    },
+    "effect": {
+      "delta": -0.53,
+      "improved": 6,
+      "worsened": 59,
+      "lo": -0.656496798378457,
+      "hi": -0.4035032016215431,
+      "se": 0.06453918284615152,
+      "method": "paired-normal"
+    }
+  },
+  {
+    "seed": 7129,
+    "games": 100,
+    "opponent": "probability",
+    "fours": {
+      "card": {
+        "bid": 19,
+        "threshold": 0.5,
+        "only": true
+      },
+      "opponent": "probability",
+      "seed": 7129,
+      "games": 100,
+      "wins": 9,
+      "rate": 0.09,
+      "firstWins": 4,
+      "secondWins": 5,
+      "lo": 0.0175779039242856,
+      "hi": 0.1624220960757144,
+      "se": 0.03695004901822163,
+      "method": "paired-normal",
+      "immediateChallenges": 48
+    },
+    "normal": {
+      "card": {
+        "bid": null,
+        "threshold": 0.5,
+        "only": false
+      },
+      "opponent": "probability",
+      "seed": 7129,
+      "games": 100,
+      "wins": 50,
+      "rate": 0.5,
+      "firstWins": 21,
+      "secondWins": 29,
+      "lo": 0.30793544173601584,
+      "hi": 0.6920645582639842,
+      "se": 0,
+      "method": "paired-hoeffding",
+      "immediateChallenges": 7
+    },
+    "effect": {
+      "delta": 0.41,
+      "improved": 47,
+      "worsened": 6,
+      "lo": 0.3375779039242856,
+      "hi": 0.48242209607571435,
+      "se": 0.036950049018221624,
+      "method": "paired-normal"
+    }
+  },
+  {
+    "seed": 20261215,
+    "games": 10000,
+    "opponent": "full-29",
+    "fours": {
+      "card": {
+        "bid": 19,
+        "threshold": 0.5,
+        "only": true
+      },
+      "opponent": "full-29",
+      "seed": 20261215,
+      "games": 10000,
+      "wins": 8465,
+      "rate": 0.8465,
+      "firstWins": 4253,
+      "secondWins": 4212,
+      "lo": 0.8384232430468305,
+      "hi": 0.8545767569531696,
+      "se": 0.004120794363862046,
+      "method": "paired-normal",
+      "immediateChallenges": 156
+    },
+    "normal": {
+      "card": {
+        "bid": null,
+        "threshold": 0.5,
+        "only": false
+      },
+      "opponent": "full-29",
+      "seed": 20261215,
+      "games": 10000,
+      "wins": 4088,
+      "rate": 0.4088,
+      "firstWins": 2034,
+      "secondWins": 2054,
+      "lo": 0.39951096378853274,
+      "hi": 0.41808903621146726,
+      "se": 0.0047393041895241106,
+      "method": "paired-normal",
+      "immediateChallenges": 18
+    },
+    "effect": {
+      "delta": -0.4377,
+      "improved": 553,
+      "worsened": 4930,
+      "lo": -0.45014897982514784,
+      "hi": -0.4252510201748521,
+      "se": 0.006351520318952984,
+      "method": "paired-normal"
+    }
+  },
+  {
+    "seed": 20261215,
+    "games": 10000,
+    "opponent": "probability",
+    "fours": {
+      "card": {
+        "bid": 19,
+        "threshold": 0.5,
+        "only": true
+      },
+      "opponent": "probability",
+      "seed": 20261215,
+      "games": 10000,
+      "wins": 773,
+      "rate": 0.0773,
+      "firstWins": 392,
+      "secondWins": 381,
+      "lo": 0.07049415478481774,
+      "hi": 0.08410584521518225,
+      "se": 0.0034723700077460462,
+      "method": "paired-normal",
+      "immediateChallenges": 4816
+    },
+    "normal": {
+      "card": {
+        "bid": null,
+        "threshold": 0.5,
+        "only": false
+      },
+      "opponent": "probability",
+      "seed": 20261215,
+      "games": 10000,
+      "wins": 5000,
+      "rate": 0.5,
+      "firstWins": 2606,
+      "secondWins": 2394,
+      "lo": 0.4807935441736016,
+      "hi": 0.5192064558263985,
+      "se": 0,
+      "method": "paired-hoeffding",
+      "immediateChallenges": 758
+    },
+    "effect": {
+      "delta": 0.4227,
+      "improved": 4645,
+      "worsened": 418,
+      "lo": 0.4158941547848178,
+      "hi": 0.42950584521518226,
+      "se": 0.0034723700077460506,
+      "method": "paired-normal"
+    }
+  }
+]

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机演练 · demo-02 · DiceLab</title><style>
+*{box-sizing:border-box}
+body{background:#f4f7fb;color:#192e49;margin:0;font:15px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:24px 28px 68px}
+header,nav,.title,.person,.summary,.track,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-weight:650;font-size:14px;margin-bottom:30px;border-bottom:1px solid #dfe7f3;padding:0 0 16px}
+nav strong{font-weight:850;font-size:20px;letter-spacing:-.6px;color:#225bc5}
+a{color:#2457b7;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.5px}h2{font-size:18px}small,p{color:#506683;font-size:14px}
+em{font-style:normal;color:#115e52;background:#ddf4ed;padding:3px 9px;border-radius:6px;font-size:13px}
+.links{justify-content:flex-start}.links a{font-size:14px;color:white;background:#295dcc;padding:8px 14px;border-radius:8px}
+section,aside{border-radius:16px;border:1px solid #dce5f0;background:white;margin-top:20px;padding:24px}
+.title{margin-bottom:12px}
+.person{display:grid;grid-template-columns:32px minmax(146px,1fr) minmax(110px,1fr) 98px 84px;border-top:1px solid #e4ebf5;padding:16px 0}
+.person b{overflow-wrap:anywhere}.person>strong{font-size:21px;color:#2157bc;text-align:right}
+.person span{color:#546e90;font-weight:600}.track{background:#e1ecff;position:relative;overflow:hidden;border-radius:3px;height:10px}
+.track i{background:#3c69d0;height:100%}.track:after{content:"";border-right:1px solid #fff;height:100%;position:absolute;left:50%}
+.card{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #dce5f0}.card>p{word-break:break-word}
+.summary{font-weight:600;gap:8px}.summary b{font-size:16px}
+summary{cursor:pointer;color:#2457b7;font-size:14px;font-weight:550}details{margin-top:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.actions span{border:1px solid #e0e8f1;border-radius:8px;padding:7px 11px;color:#526984;background:#f7f9fc}
+.actions .mine{border-color:#cbdffb;color:#1956b6;background:#edf4ff}.actions small{display:block;font-size:12px;color:inherit}
+code{font:12px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:#556b87}aside{font-size:13px;line-height:1.8}aside p+p{margin-top:7px}
+@media(max-width:690px){main{padding:14px 12px 38px}nav{margin-bottom:19px}h1{font-size:24px}section,aside{padding:15px}.person{grid-template-columns:19px minmax(70px,1fr) auto;gap:6px}.person>strong{grid-column:3;grid-row:1;font-size:18px}.person .track{grid-column:2}.person small{text-align:right;font-size:12px}.title{gap:4px}.summary{font-size:14px}.summary b{font-size:15px}}
+@media print{body{background:white}section,aside{break-inside:avoid}nav,.links,summary{display:none}}
+</style>
+<main><nav><strong>DiceLab　/　本机演练</strong><a href="../../../../DiceLab.html#research">返回自主研究</a></nav>
+<header><div><h1>demo-02　赛季榜</h1><p>上届冠军 谨慎开骰 · V1 自动卫冕。挑战上届冠军的成绩单列。</p></div>
+<div class="links"><a href="standings.json" download>下载榜单 JSON</a></div></header>
+<section><div class="title"><h2>本季第一　谨慎开骰 · V1</h2><em>逐局计分已复核</em></div>
+<p>只统计两位盲测对手，每人对每位打 100 局。点击名字查看分项和首局回放。</p>
+<a class="person" href="#p1"><span>1</span><b>谨慎开骰 · V1</b>
+          <div class="track"><i style="width:51.500%"></i></div><small>103 / 200 胜</small>
+          <strong>51.50%</strong></a><a class="person" href="#p2"><span>2</span><b>switch-study · V2</b>
+          <div class="track"><i style="width:48.000%"></i></div><small>96 / 200 胜</small>
+          <strong>48.00%</strong></a><a class="person" href="#p3"><span>3</span><b>先叫 3 个 5 · V1</b>
+          <div class="track"><i style="width:33.500%"></i></div><small>67 / 200 胜</small>
+          <strong>33.50%</strong></a>
+<p>同一对手下，所有人使用相同的骰子和先后手安排。每副骰子交换座位打两次，两组学习记录互相独立。样本量和对手风格会影响名次。</p></section>
+<section id="p1"><div class="title"><h2>谨慎开骰 · V1</h2>
+          <small>冻结时用过 100 / 1,000,000 局研究额度</small></div><div class="card"><div class="summary"><b>盲测 A</b>
+            <span>51 / 100 胜　51.00%</span></div>
+            <p>先手 22 / 50 胜　　后手 29 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class="mine"><small>1　本方</small>叫 3 个 4</span><span class=""><small>2　对方</small>叫 5 个 5</span><span class="mine"><small>3　本方</small>开骰</span></div>
+    <p>本方骰子　2 3 4 4 4　　对方骰子　1 1 5 1 3</p>
+    <p>1 点万能，全桌有 4 个 5，没达到所叫的 5 个。本方赢了这局。</p>
+            <code>对局指纹　bcf4acbdb54578ae406e3d0a8d4962948705867e9c0b1e9203e0c2d19f0950b0</code></details></div><div class="card"><div class="summary"><b>盲测 B</b>
+            <span>52 / 100 胜　52.00%</span></div>
+            <p>先手 28 / 50 胜　　后手 24 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class=""><small>1　对方</small>叫 3 个 4</span><span class="mine"><small>2　本方</small>叫 3 个 5</span><span class=""><small>3　对方</small>叫 3 个 6</span><span class="mine"><small>4　本方</small>叫 4 个 5</span><span class=""><small>5　对方</small>叫 4 个 6</span><span class="mine"><small>6　本方</small>叫 5 个 5</span><span class=""><small>7　对方</small>叫 5 个 6</span><span class="mine"><small>8　本方</small>开骰</span></div>
+    <p>本方骰子　5 5 1 4 6　　对方骰子　6 1 1 4 5</p>
+    <p>1 点万能，全桌有 5 个 6，达到所叫的 5 个。本方输了这局。</p>
+            <code>对局指纹　8d106e90a8422f648ed31a8f19a16c1d78a111f93c7e17a7056f02aaf5b99916</code></details></div><details><summary>定稿和验证凭据</summary><code>项目　card-32dc09eafa964c80　V1　E0001<br>程序　32dc09eafa964c80c5598a85d5c29f743be44e40e09b14f6cfbdf428529fd757<br>试赛　01eb7b46e8d8e026df86f3922a77fa68559914984908eb003e4f452822da3975</code></details></section><section id="p2"><div class="title"><h2>switch-study · V2</h2>
+          <small>冻结时用过 36,000 / 1,000,000 局研究额度</small></div><div class="card"><div class="summary"><b>盲测 A</b>
+            <span>46 / 100 胜　46.00%</span></div>
+            <p>先手 21 / 50 胜　　后手 25 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class="mine"><small>1　本方</small>叫 4 个 1</span><span class=""><small>2　对方</small>叫 5 个 1</span><span class="mine"><small>3　本方</small>开骰</span></div>
+    <p>本方骰子　2 3 4 4 4　　对方骰子　1 1 5 1 3</p>
+    <p>1 只算自己，全桌有 3 个 1，没达到所叫的 5 个。本方赢了这局。</p>
+            <code>对局指纹　ba5880ec445db023272dec66d1400198678af057eda7343528c18643e3f5bc21</code></details></div><div class="card"><div class="summary"><b>盲测 B</b>
+            <span>50 / 100 胜　50.00%</span></div>
+            <p>先手 27 / 50 胜　　后手 23 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class=""><small>1　对方</small>叫 3 个 4</span><span class="mine"><small>2　本方</small>叫 4 个 1</span><span class=""><small>3　对方</small>开骰</span></div>
+    <p>本方骰子　5 5 1 4 6　　对方骰子　6 1 1 4 5</p>
+    <p>1 只算自己，全桌有 3 个 1，没达到所叫的 4 个。本方输了这局。</p>
+            <code>对局指纹　ce0fa47037a513aadaed15e9a336976cc65e78445066412d4c047c79f33fc1e6</code></details></div><div class="card"><div class="summary"><b>对阵 谨慎开骰 · V1　·　单列</b>
+            <span>47 / 100 胜　47.00%</span></div>
+            <p>先手 26 / 50 胜　　后手 21 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class=""><small>1　对方</small>叫 3 个 6</span><span class="mine"><small>2　本方</small>叫 4 个 1</span><span class=""><small>3　对方</small>开骰</span></div>
+    <p>本方骰子　3 5 1 2 4　　对方骰子　6 5 2 3 6</p>
+    <p>1 只算自己，全桌有 1 个 1，没达到所叫的 4 个。本方输了这局。</p>
+            <code>对局指纹　887096e7bf2c776f02c1170df3bec3970448eccc91be0fd0f12190342a6dd375</code></details></div><details><summary>定稿和验证凭据</summary><code>项目　switch-study　V2　E0005<br>程序　ce8e92ab2cb0a3e7a4a8eb075fe7f7fafd8d4816d312f473258fcc6b9e149cf8<br>试赛　4b75946eb01e3156c0f9b76feb9ff4f1ca06424bc7f3ce7a3b8d2d5ae0d54e22</code></details></section><section id="p3"><div class="title"><h2>先叫 3 个 5 · V1</h2>
+          <small>冻结时用过 100 / 1,000,000 局研究额度</small></div><div class="card"><div class="summary"><b>盲测 A</b>
+            <span>35 / 100 胜　35.00%</span></div>
+            <p>先手 15 / 50 胜　　后手 20 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class="mine"><small>1　本方</small>叫 3 个 5</span><span class=""><small>2　对方</small>叫 5 个 5</span><span class="mine"><small>3　本方</small>开骰</span></div>
+    <p>本方骰子　2 3 4 4 4　　对方骰子　1 1 5 1 3</p>
+    <p>1 点万能，全桌有 4 个 5，没达到所叫的 5 个。本方赢了这局。</p>
+            <code>对局指纹　1ca1fbcade5d2d698bdd2814be2b17873c17f4211c3012f60c6568efecf911a1</code></details></div><div class="card"><div class="summary"><b>盲测 B</b>
+            <span>32 / 100 胜　32.00%</span></div>
+            <p>先手 14 / 50 胜　　后手 18 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class=""><small>1　对方</small>叫 3 个 4</span><span class="mine"><small>2　本方</small>叫 3 个 5</span><span class=""><small>3　对方</small>叫 3 个 6</span><span class="mine"><small>4　本方</small>叫 4 个 5</span><span class=""><small>5　对方</small>叫 4 个 6</span><span class="mine"><small>6　本方</small>开骰</span></div>
+    <p>本方骰子　5 5 1 4 6　　对方骰子　6 1 1 4 5</p>
+    <p>1 点万能，全桌有 5 个 6，达到所叫的 4 个。本方输了这局。</p>
+            <code>对局指纹　38978f7f84fbe3691a23221c8fc77ea1a3be8522f2bef2e767a977aab88519b4</code></details></div><div class="card"><div class="summary"><b>对阵 谨慎开骰 · V1　·　单列</b>
+            <span>34 / 100 胜　34.00%</span></div>
+            <p>先手 20 / 50 胜　　后手 14 / 50 胜</p>
+            <details><summary>查看第 1 局的具体动作和亮骰结果</summary>
+            <div class="actions"><span class=""><small>1　对方</small>叫 3 个 6</span><span class="mine"><small>2　本方</small>开骰</span></div>
+    <p>本方骰子　3 5 1 2 4　　对方骰子　6 5 2 3 6</p>
+    <p>1 点万能，全桌有 3 个 6，达到所叫的 3 个。本方输了这局。</p>
+            <code>对局指纹　4387dc86deb2f2cef7ccaa598e8b127dfe9ebded79850aea95599dba77c8f926</code></details></div><details><summary>定稿和验证凭据</summary><code>项目　card-03323a67d25003bb　V1　E0001<br>程序　03323a67d25003bb6c0baf87d24e821ef9a8399e899ad662ff6f1784f48ae416<br>试赛　da779f80b0986991ad9d994f7bf656a7ee283d08488160f01fd9f89c72b7cf38</code></details></section>
+<aside><h2>如何核对这场比赛</h2><p>同分时先比较成绩较低的那组，再按赛前抽签决定。只有完整且计分通过的赛季才生成榜单。一次本地排名无法代表所有陌生对手。</p>
+<p>赛前文件记录定稿指纹。陪练和发牌种子在定稿后生成。它们保存在本机，机器所有者能查看，无法据此证明防作弊。榜单只用于本机对照。</p>
+<p><a href="commitment.json">赛前承诺</a>　<a href="schedule.json">赛后复核材料</a></p>
+<code>2e0cafcf77bd2d51d8a0b5ae54e5e517a3837b2c1b3eb0c13335fe68406901c7</code></aside></main></html>

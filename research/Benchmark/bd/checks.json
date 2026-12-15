@@ -1,0 +1,19 @@
+{
+  "sourceSHA256": "4c7611a51b1a8cecbd262a81e8626abc49cccc0d8117a7c96d38ce76f93258e0",
+  "actionsSHA256": "bbe2b963c4868b89f7b9c31182c7f1f8249a994c182752dbcd8d6bb55664b316",
+  "hands": 252,
+  "histories": 232,
+  "counts": {
+    "b-reserve": 116928,
+    "b-skipped": 116928,
+    "b-bluff": 467712,
+    "d-steady": 116928,
+    "d-relax": 116928,
+    "d-pace": 116928
+  },
+  "checked": 1052352,
+  "paceChangedOpenings": 252,
+  "historicalComparators": 32,
+  "games": 2304,
+  "events": 9492
+}

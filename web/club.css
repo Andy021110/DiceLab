@@ -1,0 +1,150 @@
+/* Harbor at midnight. The rail and the players sit on the same stage as the dice. */
+body[data-screen=play]{--metal:linear-gradient(165deg,#ffefb8 0%,#ffda83 36%,#dc9841 98%);--amber:#ffda90}
+body[data-screen=play] header{background:linear-gradient(145deg,#071316,#111a1f 60%,#101b1d);border-color:#f5c87552}
+body[data-screen] .mast nav{gap:clamp(12px,2vw,44px)}
+body[data-screen=play] .mast nav a{color:#d3d7d0}
+body[data-screen=play] .mast nav a:is([aria-current],:hover){color:#ffdc8f}
+body[data-screen=play] .mast-right{color:#ede0c7}
+body[data-screen=play] .deck{background:linear-gradient(180deg,#192726,#101818);border-color:#ba9c66;box-shadow:0 -2px 0 #312116,0 -4px 0 #b88d5333,0 -12px 28px #00110e6e}
+.salon .scenery{inset:0;--sky:url(room/sky.jpg);background:linear-gradient(#03243217,#04121700 33%,#34100922 40%),var(--sky) center top /100% 46% no-repeat,#2b130d}
+.salon .scenery::after{display:block;content:"";position:absolute;inset:4% 0 0;background:var(--lounge) center top/100% 100% no-repeat;clip-path:ellipse(83% 53% at 50% 80%);mask-image:none}
+.salon .rain{position:absolute;inset:0 13% auto;height:31%;overflow:hidden;opacity:.18;mask-image:linear-gradient(transparent 4%,black 50%,transparent)}
+.salon .rain:before,.salon .rain:after{content:"";position:absolute;inset:-120px 0;background:repeating-linear-gradient(90deg,#9bcee895 0 1px,transparent 1px 4.5vw,#e2eaff 4.5vw calc(4.5vw + 1px),transparent calc(4.5vw + 1px) 12.2vw);mask-image:repeating-linear-gradient(175deg,transparent 0 14px,black 60px,transparent 61px 110px);transform:skew(-8deg);animation:shower 1.3s linear infinite}
+.salon .rain:after{left:6%;animation-duration:1.85s;opacity:.7}
+@keyframes shower{to{translate:-15px 110px}}
+.felt.salon:before{background:radial-gradient(ellipse at 50% 70%,#065d4218 0%,#0017130a 40%,#02110e22 64%,#010a0d61 100%),linear-gradient(transparent 65%,#0017135c 99%);z-index:-2}
+.salon .cloth-lines{top:14%;height:89%;opacity:.49}
+.salon .regular{--body:36.5cqh;position:absolute;pointer-events:none;left:var(--pos);top:var(--rim);translate:-50% -100%;width:var(--body);aspect-ratio:1;filter:drop-shadow(0 4px 4px #240c07b3);z-index:-1}
+.salon .regular:before{content:"";position:absolute;bottom:-3%;width:95%;height:10%;border-radius:50%;background:#140801e3;filter:blur(6px)}
+.salon .regular span{position:absolute;inset:0;display:block;background-image:url(room/band.png);background-size:300% 200%;background-position:var(--u) var(--v);clip-path:inset(.6% .6% 1% round 0 0 15% 15%)}
+.salon .regular.watching span{filter:brightness(1.13) drop-shadow(0 0 12px #ffbd5a80)}
+.salon .regular.watching:before{background:#ffdc79;box-shadow:0 -15cqh 8cqh 4cqh #faca6680}
+.salon.n3 .regular{--body:min(35cqw,35.5cqh)}
+.salon.n4 .regular{--body:min(30cqw,35cqh)}
+.salon.n5 .regular{--body:min(24cqw,34cqh)}
+.salon.n6 .regular{--body:min(19.4cqw,33.5cqh)}
+.salon .speech{position:absolute;left:calc(50% + min(17cqh,16cqw));top:16%;border-radius:16px 16px 16px 3px;background:linear-gradient(135deg,#fff3d8,#ebd6b4);color:#422413;padding:.86em 1.18em;font:600 clamp(14px,min(2.25cqh,1.45cqw),22px)/1.4 'Songti SC','STSong',serif;letter-spacing:.04em;box-shadow:inset 0 0 0 3px #fff3d8,0 4px 14px #190d0255;animation:remark .27s ease-out both}
+.salon .speech:after{content:"";position:absolute;bottom:0;left:-10px;clip-path:polygon(100% 0,100% 100%,0 100%);width:13px;height:13px;background:#fff0d3}
+@keyframes remark{from{opacity:0;transform:translateY(7px)}}
+.room-view .salon.felt .place.guest{left:var(--x);top:var(--y);--drop:0px;--w:min(22cqw,19cqh);--edge:min(7.8cqw,9cqh);--gap:min(1.6cqw,2.2cqh)}
+.room-view .salon.duel .place.guest .nametag{bottom:22.8cqh;right:min(17cqh,16cqw);height:auto;min-height:6.9cqh;border:1px solid #edd29b8f;background:linear-gradient(120deg,#141f25f5,#171919d9);padding:.55em 1em;gap:1.3em;border-radius:12px;box-shadow:0 6px 12px #040f18a1}
+.salon .place.guest .nametag>.likeness{display:none}
+.salon .opponent b{font-size:clamp(15px,2.55cqh,25px);letter-spacing:.09em;color:#ffd994}
+.salon .opponent small{font-size:clamp(12px,1.75cqh,18px)}
+.room-view .salon.party.felt .place.guest{--w:min(16cqw,16.6cqh);--edge:min(4.25cqw,5.8cqh);--gap:min(.95cqw,1.2cqh)}
+.room-view .salon.party.felt .place.guest>.nametag{height:clamp(21px,4cqh,39px);bottom:calc(var(--w)*.45 + .8cqh);padding:0 1.1em;font-size:clamp(12px,1.97cqh,19px);text-shadow:0 2px 3px #11070080;border-color:#ddbb787f;background:linear-gradient(#2d251dee,#151512f7);letter-spacing:.11em;line-height:1}
+.room-view .salon.party.felt .place.guest.active-seat .nametag{color:#42230c;background:var(--metal);text-shadow:none}
+.room-view .salon.party.felt .place.guest.won .nametag{background:#114e3f;color:#ffdc8e}
+.room-view .salon.party.felt .place.guest.lost .nametag{background:#531d13}
+.salon .place.local{top:83%;--w:min(34cqw,29cqh)}
+.salon .table-center,.salon:is(.settled,.opening) .table-center{top:63%}
+.salon .claim .verdict{gap:.4cqh}
+.salon .claim .verdict strong{font-size:clamp(22px,4.9cqh,54px)}
+.salon .claim .bid-icon{font-size:min(8.2cqh,10cqw)}
+.salon .claim{gap:.5cqh}
+.salon .claim .inlay{width:min(10cqw,14cqh)}
+.salon .recent{position:absolute;top:55%;left:var(--gutter);width:min(17cqw,25cqh);color:#fff0d4}
+.salon .recent button{color:#f8d891;font-size:clamp(12px,2cqh,20px);display:flex;align-items:center;gap:.55em;margin-bottom:1cqh}
+.salon .recent>div{display:flex;font-size:clamp(12px,1.85cqh,19px);align-items:center;gap:.8em;height:5.45cqh;color:#eadcc3}
+.salon .recent>div:not(:last-child){opacity:.78}
+.salon .recent .likeness{width:3.7cqh;box-shadow:0 0 0 1.2px #d6b66e}
+.salon .recent b{font-weight:500}
+.salon .recent .bid-icon{margin-left:auto;font-size:2.8cqh}
+.salon .recent .bid-icon .die{--size:2.85cqh}
+.salon.ready .table-center{top:73%;left:76%;max-width:none}
+.salon.ready .claim{gap:1.2cqh}
+.salon.ready .splash-title{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;left:calc(50% - 52cqw);width:30cqw;top:47%;transform:translate(-50%,-50%)}
+.salon.ready .splash-title .inlay{display:none}
+.salon.ready .splash-title p{color:#eed5a1;font-size:clamp(13px,2.2cqh,21px);letter-spacing:.16em;margin-top:1cqh;text-shadow:0 2px 3px #090908c9}
+.salon.ready .splash-title h1{width:min(27cqw,42cqh)}
+.salon.ready .place.local{top:73%;--w:min(28cqw,39cqh)}
+.salon.ready .claim .cast{min-width:min(26cqw,34cqh);width:auto;height:clamp(45px,8cqh,88px);font-size:clamp(17px,min(3cqh,2.1cqw),30px);border-radius:14px}
+.salon.ready .grip{font-size:clamp(12px,min(2cqh,1.65cqw),19px)}
+.salon.ready .home-cup:after{inset:53% -14% -8%;border-color:#f3c57555;box-shadow:0 0 0 5px #f1d2840d,0 0 0 6px #f9d3812b,0 0 24px 6px #f3ca5822;animation:glint 2.4s ease-in-out infinite}
+@keyframes glint{50%{box-shadow:0 0 0 6px #f1d2840a,0 0 0 7px #f9d38161,0 0 28px 9px #ffdb6536}}
+.salon.shaking .place.local,.salon.lifting .place.local{top:83%}
+.salon .corners{bottom:5%}
+.salon .corners>span{font-size:clamp(12px,min(2.3cqh,1.3cqw),19px)}
+@media(min-width:901px) and (max-width:1200px){
+ body[data-screen] .mast nav{gap:1.2vw}
+ body[data-screen] .mast nav a{padding-inline:3px}
+ body[data-screen=play] .mast-right .help{font-size:0;gap:0;margin-left:1px}
+ body[data-screen=play] .mast-right .help:before{display:none}
+}
+@media(max-width:900px){
+ .salon .recent{display:none}
+ body[data-screen] .mast nav{gap:5px}
+ .room-view .salon.duel .place.guest .nametag{right:min(17cqh,18cqw)}
+}
+@media(max-aspect-ratio:11/10){
+ .salon .scenery{background-size:100% 100%,auto 45%,auto}
+ .salon .scenery:after{inset:1% 0 0}
+ .salon .regular{--body:min(54cqw,33cqh);top:calc(var(--rim) - 3%)}
+ .room-view .salon.felt .place.guest{top:calc(var(--y) - 4%);--w:min(21cqw,16cqh)}
+ .room-view .salon.party.felt .place.guest{--w:min(16cqw,15cqh)}
+ .salon .table-center,.salon:is(.opening,.settled) .table-center{top:60%}
+ .salon .speech{font-size:clamp(12px,1.95cqw,16px);left:73%;max-width:25%;top:13%;padding:.7em}
+ .room-view .salon.duel .place.guest .nametag{bottom:19cqh;right:21cqw;gap:1.5cqw;padding:1.3cqw;min-height:6.2cqh}
+ .salon.ready .table-center{left:50%;top:58%}
+ .salon.ready .claim{gap:.5cqh}
+ .salon.ready .splash-title{position:static;transform:none;width:auto}
+ .salon.ready .splash-title p{display:none}
+ .salon.ready .splash-title h1{width:min(38cqw,25cqh)}
+ .salon.ready .claim .cast{min-width:0;width:min(49cqw,31cqh);font-size:clamp(15px,2.8cqh,22px);height:clamp(37px,6.7cqh,60px);margin:1cqh 0 .5cqh}
+ .salon.ready .place.local{top:84%;--w:min(41cqw,28cqh)}
+ .salon .corners{bottom:3%}
+ .salon.ready .splash-title .inlay{display:block;width:11cqw}
+ .salon .claim .verdict,.salon.party .claim .verdict{max-width:75cqw}
+}
+@media(max-width:620px) and (orientation:portrait){
+ .salon .scenery{background-size:100% 100%,auto 40%,auto}
+ .salon .scenery:after{inset:-2% 0 0}
+ .salon .regular{top:calc(var(--rim) - 6%)}
+ .room-view .salon.party .scenery{background-size:100% 100%,100% 37%,auto}
+ .salon.party .regular{--body:min(31cqw,25cqh)}
+ .salon.n3 .regular{--body:min(38cqw,25cqh)}
+ .salon.n5 .regular{--body:min(24cqw,21cqh)}
+ .salon.n6 .regular{--body:min(19.8cqw,20cqh)}
+ .room-view .salon.felt .place.guest{top:calc(var(--y) - 7%);--w:min(28cqw,16cqh);--edge:min(11cqw,8cqh)}
+ .room-view .salon.party.felt .place.guest{--w:min(17.5cqw,14cqh);--edge:min(4.6cqw,5.7cqh)}
+ .room-view .salon.party.felt .place.guest>.nametag{font-size:clamp(10px,2.8cqw,14px);height:clamp(18px,3.35cqh,29px);padding-inline:1.6cqw;bottom:calc(var(--w)*.45 + .5cqh);letter-spacing:.02em}
+ .room-view .salon.duel .place.guest .nametag{bottom:17cqh;right:min(22cqw,50cqw - 108px);gap:1cqw;padding:1.5cqw}
+ .salon .opponent b{font-size:14px}
+ .salon .opponent small{font-size:11px}
+ .salon .speech{top:11%;left:75%;max-width:23%;font-size:12px}
+ .salon .table-center,.salon:is(.opening,.settled) .table-center{top:58%}
+ .salon.ready .table-center{top:56.5%}
+ .room-view .salon.ready .claim{max-width:87cqw}
+ .room-view .salon.ready .splash-title h1{width:min(43cqw,25.5cqh)}
+ .salon .corners{bottom:2.5%}
+ .salon .corners>span{font-size:11px}
+ .salon .place.local{top:82%;--edge:min(12cqw,11cqh)}
+ .salon.ready .place.local{top:83%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .salon .speech{font-size:11px;padding:.65em .8em;left:61%}
+ .room-view .salon.duel .place.guest .nametag{padding:.4em .7em;right:11cqw;bottom:22cqh}
+ .salon .opponent b{font-size:13px}
+ .salon.ready .splash-title p{font-size:11px}
+ .salon.ready .claim .cast{height:clamp(29px,10cqh,38px);font-size:14px}
+ .salon .corners>span{font-size:11px}
+ .room-view .salon.party.felt .place.guest>.nametag{height:16px;font-size:10px}
+ .salon .claim .verdict strong{font-size:6.5cqh}
+ .salon .claim p,.salon .claim .now,.salon .claim .verdict p,.salon .claim .verdict small{font-size:clamp(10px,3.4cqh,13px)}
+ .salon .claim .bid-icon{font-size:8cqh}
+ .salon .recent{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .salon .rain,.salon .flecks{display:none}
+ .salon .speech,.salon.ready .home-cup:after{animation:none}
+}
+
+@media(max-width:620px) and (orientation:portrait){
+ .salon.duel .regular{--body:min(53cqw,29cqh)}
+ .salon.n4.ready .splash-title .inlay{width:7cqw}
+}
+@media(min-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference){
+ .salon.shaking .place.local{animation:grasp .32s both cubic-bezier(.2,.6,.35,1)}
+ @keyframes grasp{0%{translate:0 -10cqh;scale:1.28}100%{translate:0;scale:1}}
+}
+

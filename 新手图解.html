@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次玩吹牛骰 · DiceLab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f33;background:#faf9f3;font:17px/1.74 system-ui,"PingFang SC",sans-serif}a{color:#096450;font-weight:650;text-underline-offset:4px}
+header{background:#0b302e;color:#fcf8eb;padding:42px 0}main,header>div{width:min(850px,91%);margin:auto}
+header b{color:#ebc77a;letter-spacing:2px;font-family:Georgia,serif;font-size:19px}h1{font-size:clamp(30px,5vw,43px);line-height:1.33;margin:13px 0}p{margin:.55em 0}header p{color:#d9e4dd}
+.go{background:#f9d797;display:inline-block;text-decoration:none;border-radius:10px;color:#34230b;padding:11px 23px;margin-top:14px}
+h2{font-size:clamp(22px,3.4vw,29px);line-height:1.4;margin:0 0 9px}h2 span{font:italic 28px Georgia;color:#097562;margin-right:13px}
+article{padding-top:48px}img{display:block;width:100%;height:auto;border-radius:13px;margin:18px 0 6px;border:1px solid #10382e17}
+details{margin:18px 0}summary{cursor:pointer;color:#096450;font-weight:650}
+aside{margin:44px 0;padding:clamp(16px,4vw,34px);border:1px solid #cedcd4;border-radius:14px;background:#fff}
+table{font-size:16px;margin:20px 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:12px 3px;text-align:center;border-bottom:1px solid #dee6df}th:first-child{text-align:left}td strong{color:#087159}
+footer{margin:24px 0 62px}small{display:block;color:#536868;line-height:1.64}
+@media(max-width:550px){body{font-size:16px}table{font-size:14px}header{padding:28px 0}article{padding-top:32px}}
+</style>
+<header><div><b>DiceLab</b><h1>第一次玩，跟着赤狐走一局</h1>
+<p>你只看得到自己的五颗骰子。猜一猜，两个人加起来有几个 5？</p>
+<a href="教我玩一局.html" class="go">现在就试 →</a></div></header>
+<main>
+<article><h2><span>01</span>先点「AI 教我玩一局」</h2>
+<p>不用注册或设置。这里有一局固定的示范，选错了可以重来，不影响牌桌成绩。</p>
+<a href="教我玩一局.html"><img src="docs/guide/start.jpg" alt="对战桌，红骰盅右边的金色按钮是 AI 教我玩一局"></a></article>
+<article><h2><span>02</span>你有两个 5，为什么能叫三个？</h2>
+<p>红色的 1 现在也能当 5。点「3 个」，再点「叫 3 个 5」。意思是你猜全桌至少有三个 5。</p>
+<p>赤狐加到 6 个 5。你不信，就点「开骰」，双方一起亮骰子。如果你想继续叫，可以点「叫 7 个 5」。</p>
+<img src="docs/guide/call.jpg" alt="自己的 1、5、5、2、6 中有三颗发亮，可以开骰或叫七个五">
+<details><summary>打开看看，为什么会赢？</summary>
+<p>赤狐只有一个 5。全桌一共四个，凑不够它说的六个。你开骰就赢。如果你改叫七个，赤狐会开骰，你就输了。记住一句话，<b>够数叫的人赢，不够开的人赢。</b></p>
+<img src="docs/guide/open.jpg" alt="开骰后赤狐只有一颗五，全桌总共四颗五"></details></article>
+<article><h2><span>03</span>让电脑按你的想法打 100 局</h2>
+<p>点「帮我想个打法」。第一次先不用填任何东西，直接点「用这招试 100 局」。想自己出主意，可以写「开局先叫 3 个 6」。电脑会先把理解的打法写出来，你确认后才试赛。</p>
+<a href="我的打法.html"><img src="docs/guide/arena.jpg" alt="默认打法是只叫四个一，选赤狐，蓝色按钮开始试赛"></a>
+<small>这一步用内置规则理解几种常见说法。遇到没听懂的句子，点输入框下方的例子就能继续。</small></article>
+<article><h2><span>04</span>换个对手，怎么就不灵了？</h2>
+<p>这批骰子里，固定叫 4 个 1 对赤狐赢了 84 局。点「换灰狼再试 100 局」，只赢了 9 局。看你先叫的 50 局，赤狐从没立刻开骰，灰狼却开了 48 次。</p>
+<img src="docs/guide/switch9.jpg" alt="第 1 局你叫四个一，灰狼开骰，全桌一个一也没有，所以灰狼赢了">
+<p>在手机上点「看一局怎么打的」。每一步、每颗骰子都能对上。点「同一副骰子」还可以看上次怎么打。</p></article>
+<article><h2><span>05</span>换个叫法，再试一次</h2>
+<p>点「试试『看骰子再叫』」，再试 100 局。这次赢了 50 局。你和灰狼现在用同一套规则，每副骰子交换位置再比一遍，各赢一局。</p>
+<img src="docs/guide/run50.jpg" alt="改完打法多赢四十一局。第二局叫四个二，灰狼开骰，刚好够数，你赢了">
+<p>点「用这招和赤狐玩一局」，你就能亲手试了。点提示可以填好叫法，等你按下桌上的按钮才出招。</p>
+<p>成绩会留在当前浏览器的「我的记录」里。需要带走时点「保存打法」。</p></article>
+<aside><h2>多打几局，还会这样吗？</h2>
+<p>我们换了一批骰子，让两种打法分别对两位陪练各打 10,000 局。粗体标出对每位陪练表现更好的一招。</p>
+<table><thead><tr><th>我的打法</th><th>对赤狐</th><th>对灰狼</th></tr></thead>
+<tbody><tr><th>只叫 4 个 1</th><td><strong>84.65%</strong></td><td>7.73%</td></tr><tr><th>看骰子再叫</th><td>40.88%</td><td><strong>50.00%</strong></td></tr></tbody></table>
+<p>赤狐常常接着往上叫，灰狼会直接开骰。这两位对手，适合用不同的打法。</p>
+<small>这里展示的是练习场的赤狐。对战桌上的默认赤狐打法不同。点赤狐的名字，可以切换成「试赛里的赤狐」。这组复测与自己的试赛记录分开保存。</small></aside>
+<footer><a class="go" href="教我玩一局.html">教我玩一局 →</a>　<a href="我的打法.html">试试我的打法</a></footer>
+</main></html>

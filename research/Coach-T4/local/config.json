@@ -1,0 +1,72 @@
+{
+  "options": {
+    "seed": 1801,
+    "steps": 1200,
+    "batch": 768,
+    "minibatch": 1024,
+    "epochs": 3,
+    "every": 200,
+    "val_pairs": 256,
+    "lr": 0.0015
+  },
+  "weights": [
+    "prob",
+    "prob",
+    "prob",
+    "prob",
+    "prob",
+    "patient",
+    "patient",
+    "patient",
+    "patient",
+    "patient",
+    "skeptic",
+    "skeptic",
+    "skeptic",
+    "skeptic",
+    "skeptic",
+    "full-17",
+    "full-17",
+    "full-17",
+    "full-17",
+    "full-29",
+    "full-29",
+    "full-29",
+    "full-29",
+    "only19",
+    "only19",
+    "only19",
+    "daring",
+    "daring",
+    "self",
+    "self",
+    "self",
+    "self",
+    "past",
+    "past",
+    "past",
+    "loose",
+    "loose"
+  ],
+  "sources": {
+    "research/Coach-T4/train_coach.py": "531593072eb20adc27dc9e7f3b5cb3e25b45aa69961fd17ea4044e6eebe35337",
+    "dicelab/arena.py": "d6d877dfa3155476c9d9d072559317893076515f4544e8889900d770c0dfe72c",
+    "dicelab/train.py": "eb57f1c137f11e8c33f9ef4111d7fd2146e0de7c2ed2076ef908dfb91500138e",
+    "dicelab/policy.py": "390c307ade6fd51e773b0b7addb99e8b874d8562161bec67139ab4f29f78ec43",
+    "results/full-17/final.pt": "1b7a0aaa727e5114643bdef631e6ab64be7b14b040d6d34339bd8ba2415170ed",
+    "results/full-29/final.pt": "a73d2369bc27fcf59817f96152204b36341b410e87f0d9145c406afbe79ec99d"
+  },
+  "launches": [
+    {
+      "device": "cpu",
+      "hw": "arm",
+      "python": "3.9.6",
+      "torch": "2.8.0",
+      "numpy": "2.0.2",
+      "cuda": null,
+      "started": "2026-12-15 15:56:30 +0800",
+      "device_threads": 1,
+      "after_step": 0
+    }
+  ]
+}

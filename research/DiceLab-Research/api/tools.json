@@ -1,0 +1,407 @@
+{
+  "server": "dicelab",
+  "version": "1.1",
+  "protocol": "2025-11-25",
+  "tools": [
+    {
+      "name": "get_rules",
+      "description": "读取双人五骰规则、合法动作、编程限制、示例和公开陪练。先读这里。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_budget",
+      "description": "查看项目额度、版本、定稿与实验进度。中断后用原参数重新申请可继续。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "从第几条实验开始，按创建顺序，从 0 起。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256,
+            "description": "只分页 experiments。省略两个分页参数时返回全部。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "submit_strategy",
+      "description": "提交完整的受限 Python 程序和简短说明。先在公开局面试出招，再保存版本。失败可修正重交。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "完整 Python 源码，UTF-8 编码后不超过 65536 字节。",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "note": {
+            "type": "string",
+            "description": "版本说明，去除空白后须非空，原文最多 140 个字符。",
+            "minLength": 1,
+            "maxLength": 140
+          }
+        },
+        "required": [
+          "code",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_experiment",
+      "description": "使用指定版本与公开陪练本机试赛。公开开发陪练 A 至 F 组每场固定 64 局。原场景可选 100 至 5000 偶数局。相同版本、场景、批次号、局数只计一次。运行失败的场次仍计额度。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "本项目已登记的整数版本号。",
+            "minimum": 1,
+            "maximum": 999999
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "ppo",
+              "probability",
+              "switch",
+              "unseen29",
+              "mirror",
+              "coach-read",
+              "coach-scout",
+              "coach-guard",
+              "coach-net",
+              "coach-peak",
+              "a-wolf",
+              "a-wait",
+              "a-check",
+              "b-reserve",
+              "b-skipped",
+              "b-bluff",
+              "c-steady",
+              "c-carry",
+              "c-sure",
+              "d-steady",
+              "d-relax",
+              "d-pace",
+              "e-wolf",
+              "e-veil",
+              "e-bait",
+              "f-bandit",
+              "f-listen",
+              "f-probe"
+            ],
+            "description": "从 get_rules.pools 选择公开陪练 ID。"
+          },
+          "games": {
+            "type": "integer",
+            "description": "专项陪练固定 64，其余场景用 100 至 5000 偶数局。",
+            "minimum": 64,
+            "maximum": 5000,
+            "multipleOf": 2
+          },
+          "batch": {
+            "type": "integer",
+            "description": "同一陪练相同批次复用发牌与座次。换批次重新发牌。",
+            "minimum": 1,
+            "maximum": 99999
+          }
+        },
+        "required": [
+          "version",
+          "scenario",
+          "games",
+          "batch"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "scenario": {
+              "enum": [
+                "a-wolf",
+                "a-wait",
+                "a-check",
+                "b-reserve",
+                "b-skipped",
+                "b-bluff",
+                "c-steady",
+                "c-carry",
+                "c-sure",
+                "d-steady",
+                "d-relax",
+                "d-pace",
+                "e-wolf",
+                "e-veil",
+                "e-bait",
+                "f-bandit",
+                "f-listen",
+                "f-probe"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "games": {
+              "const": 64
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "games": {
+              "minimum": 100
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_results",
+      "description": "读取已完成的研究实验、对手首叫习惯和一局公开动作。game 从 1 起，省略时优先展示一场失利。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "experiment": {
+            "type": "string",
+            "description": "单场实验编号，例如 E0001。",
+            "pattern": "^E[0-9]{4,6}$"
+          },
+          "game": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "场内局号，从 1 开始，不能超过本场局数。省略时优先展示失利。"
+          }
+        },
+        "required": [
+          "experiment"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "finalize_strategy",
+      "description": "按实验编号和对应版本逐局复核，永久锁定本项目。仅在主人明确同意定稿后调用。不会自动参赛。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "experiment": {
+            "type": "string",
+            "description": "单场实验编号，例如 E0001。",
+            "pattern": "^E[0-9]{4,6}$"
+          },
+          "version": {
+            "type": "integer",
+            "description": "本项目已登记的整数版本号。",
+            "minimum": 1,
+            "maximum": 999999
+          }
+        },
+        "required": [
+          "experiment",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_series",
+      "description": "多场专项试赛。games 是一版的总局数，默认 4096，batch 是第一场批次号。每 64 局换批、重置双方。先用 dry_run=true 查询新增额度，重试相同批次会复用或续跑。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999,
+            "description": "已提交的版本号"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "a-wolf",
+              "a-wait",
+              "a-check",
+              "b-reserve",
+              "b-skipped",
+              "b-bluff",
+              "c-steady",
+              "c-carry",
+              "c-sure",
+              "d-steady",
+              "d-relax",
+              "d-pace",
+              "e-wolf",
+              "e-veil",
+              "e-bait",
+              "f-bandit",
+              "f-listen",
+              "f-probe"
+            ],
+            "description": "公开专项陪练 ID"
+          },
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999,
+            "description": "首个批次号，末批不能超过 99999"
+          },
+          "games": {
+            "type": "integer",
+            "enum": [
+              64,
+              1024,
+              4096,
+              16384
+            ],
+            "default": 4096,
+            "description": "每版总局数，分别为 1、16、64 或 256 场"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅估算额度，不运行对局"
+          }
+        },
+        "required": [
+          "version",
+          "scenario",
+          "batch"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_versions",
+      "description": "只读复核两个不同版本的已完成专项试赛。按相同场景和连续批次配对，返回候选减基线的百分点差与整场区间。缺场请先补齐。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "baseline": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999,
+            "description": "原版编号"
+          },
+          "candidate": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999,
+            "description": "待评估的新版编号"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "a-wolf",
+              "a-wait",
+              "a-check",
+              "b-reserve",
+              "b-skipped",
+              "b-bluff",
+              "c-steady",
+              "c-carry",
+              "c-sure",
+              "d-steady",
+              "d-relax",
+              "d-pace",
+              "e-wolf",
+              "e-veil",
+              "e-bait",
+              "f-bandit",
+              "f-listen",
+              "f-probe"
+            ],
+            "description": "公开专项陪练 ID"
+          },
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999,
+            "description": "首个批次号，末批不能超过 99999"
+          },
+          "games": {
+            "type": "integer",
+            "enum": [
+              64,
+              1024,
+              4096,
+              16384
+            ],
+            "default": 4096,
+            "description": "每版总局数，分别为 1、16、64 或 256 场"
+          }
+        },
+        "required": [
+          "baseline",
+          "candidate",
+          "scenario",
+          "batch"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

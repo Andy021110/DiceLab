@@ -1,0 +1,84 @@
+// Transfer coach v2. Load after the original coaches.js. Keep its immutable API.
+window.CoachTransfer=(()=>{
+ 'use strict';
+ const v1=window.CoachLab;
+ const data=@@MODEL@@;
+ const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ const em=new Float32Array(bytes(data.em).buffer), table=bytes(data.tables);
+ const index=new Map(window.LAB.responses.handCodes.map((c,i)=>[c,i]));
+ const fresh=()=>({games:0,score:data.prior.map(()=>0)});
+ const valid=m=>!!m&&Number.isSafeInteger(m.games)&&m.games>=0&&Array.isArray(m.score)&&m.score.length===data.prior.length&&m.score.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e6);
+ const settings=id=>{
+   if(id==='coach-read')return data.fit.read;
+   if(id==='coach-scout')return data.fit.scout;
+   throw Error('需要选择识招或研判。');
+ };
+ function start(id,m=fresh()){
+   if(!valid(m))throw Error('观察记录需要重置。');
+   const {temp}=settings(id),games=m.games,read=id==='coach-read';
+   const top=Math.max(...m.score);
+   const w=m.score.map((v,j)=>Math.exp((v-top)*temp)*data.prior[j]);
+   let max=-Infinity,policy=9;
+   for(let i=0;i<data.wr.length;i++){
+     let u=0;
+     for(let j=0;j<w.length;j++)u+=w[j]*data.wr[i][j];
+     if(u>max){max=u;policy=i;}
+   }
+   const stage=read?(games?'已观察 '+games+' 局':'从这一局开始观察'):
+     games>=32?'已锁定打法':'观察中 · '+games+' / 32 局';
+   return {id,name:read?'识招':'研判',games,policy,stage};
+ }
+ function learn(snap,seat,h,won,m){
+   const {mix,alpha}=settings(snap.id);
+   if(!valid(m))throw Error('观察记录需要重置。');
+   if(snap.id==='coach-read'||m.games<32){
+     // Conditional on our own opening, observe only the opponent's first public reply.
+     const context=seat===1?0:h[0]-12;
+     const a=seat===1?h[0]:(h[1]??0);
+     if(!(seat===0||seat===1)||!Number.isInteger(context)||context<0||context>48||
+        !(a===0&&context>0||Number.isInteger(a)&&a>12+context&&a<=60))throw Error('首步叫骰无效。');
+     const e=m.score.map((_,i)=>Math.log((1-mix)*em[(i*49+context)*61+a]+mix/49));
+     const max=Math.max(...e);
+     m.score=m.score.map((s,i)=>alpha*s+(e[i]-max));
+   }
+   m.games++;
+   return m;
+ }
+ function probs(snap,hand,h){
+   const k=snap.policy;
+   if(!Number.isInteger(k)||k<0||k>29)throw Error('策略编号无效。');
+   if(k<9)return v1.probs(snap,hand,h);
+   if(k===9||k===10)return v1.probs({id:k===9?'coach-guard':'coach-net'},hand,h);
+   let a=0;
+   if(k>=28)a=DiceTable.choose(2,hand,h,k===28?.15:.5);
+   else if(h.length<2){
+     const c=[0,0,0,0,0,0];
+     for(const v of hand)c[v-1]++;
+     const i=index.get(c.join(''));
+     if(i===undefined)throw Error('需要自己的五颗骰子。');
+     a=table[((k-11)*49+(h.length?h[0]-12:0))*252+i];
+   }
+   if(!Number.isInteger(a)||a>60||(a?a<=(h.at(-1)||12):!h.length))throw Error('教练动作无效。');
+   const p=Array(61).fill(0);p[a]=1;return p;
+ }
+ function choose(snap,hand,h,u){
+   const p=probs(snap,hand,h);
+   let last;
+   for(let i=0;i<p.length;i++)if(p[i]>0){last=i;u-=p[i];if(u<0)return i;}
+   return last;
+ }
+ function hint(snap,hand,h){
+   const p=probs(snap,hand,h),action=p.indexOf(Math.max(...p)),a=action||h.at(-1);
+   const q=Math.ceil(a/6),f=(a-1)%6+1,wild=f!==1&&DiceTable.wild(h);
+   const count=hand.filter(v=>v===f||wild&&v===1).length;
+   const base=(wild?'算上万能的 1，':'')+'你手里的骰子有 '+count+' 颗能算作 '+f+'。';
+   const gap=q-count;
+   const detail=gap<=0?'光靠自己就够数。':gap>5?'对方五颗骰子全算上也不够。':'还需要对方至少有 '+gap+' 颗算数。';
+   let reason;
+   if(snap.policy===9||snap.policy===10)reason='同样的局面，它最常选这一招。';
+   else if(snap.policy>=28)reason='它估计上家叫够的机会低于 '+(snap.policy===28?15:50)+'% 或无法再加时就开。';
+   else reason=action?'对方再加叫，它就会开骰。':h.length>1?'它这局已叫了一次，对方再加就开。':'它会直接质疑上家的叫法。';
+   return {action,reason:base+detail+reason};
+ }
+ return Object.freeze({start,learn,fresh,valid,choose,probs,hint});
+})();

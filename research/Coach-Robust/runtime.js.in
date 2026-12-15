@@ -1,0 +1,51 @@
+// Bid DAG, 252 private hand multisets. Uses only own hand & public bids.
+window.RobustCoach=(()=>{
+  'use strict';
+  const data=@@POLICY@@;
+  const index=new Map();
+  for(let a=1;a<=6;a++)for(let b=a;b<=6;b++)for(let c=b;c<=6;c++)for(let d=c;d<=6;d++)for(let e=d;e<=6;e++)
+    index.set(a*10000+b*1000+c*100+d*10+e,index.size);
+  const bytes=Uint8Array.from(atob(data.data),c=>c.charCodeAt(0));
+  const rows=new Uint32Array(2*61*252);
+  let offset=0;
+  for(let w=0;w<2;w++)for(let a=0;a<=60;a++){
+    if((a&&a<13)||(!w&&a===0)||(w&&a%6===1))continue;
+    const start=(w*61+a)*252;
+    for(let j=0;j<252;j++){rows[start+j]=offset;offset+=bytes[offset]*3-1;}
+  }
+  if(offset!==bytes.length)throw Error('Coach table size mismatch');
+  function lookup(hand,history){
+    if(hand.length!==5)throw Error('Bad coach hand');
+    const dice=Array.from(hand).sort((a,b)=>a-b);
+    let key=0;
+    for(const f of dice){
+      if(!Number.isInteger(f)||f<1||f>6)throw Error('Bad die');
+      key=10*key+f;
+    }
+    let last=0,w=1;
+    for(const a of history){
+      if(!Number.isInteger(a)||a<13||a>60||a<=last)throw Error('Invalid coach history');
+      if(a%6===1)w=0;
+      last=a;
+    }
+    return rows[(w*61+last)*252+index.get(key)];
+  }
+  function decode(hand,history,unit){
+    let pos=lookup(hand,history),left=65535;
+    const dist=unit===null?Array(61).fill(0):null;
+    const size=bytes[pos++];
+    for(let k=0;k<size;k++){
+      const a=bytes[pos++],m=k+1===size?left:bytes[pos++]+bytes[pos++]*256;
+      left-=m;
+      if(dist)dist[a]=m/65535;
+      else if(unit*65535<65535-left)return a;
+    }
+    return dist;
+  }
+  function probs(hand,history){return decode(hand,history,null);}
+  function choose(hand,history,unit){
+    if(!(Number.isFinite(unit)&&unit>=0&&unit<1))throw Error('Missing coach random unit');
+    return decode(hand,history,unit);
+  }
+  return Object.freeze({probs,choose,id:data.id});
+})();

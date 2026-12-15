@@ -1,0 +1,83 @@
+/* Live coaches share the club palette and the existing responsive advice dock. */
+.deck.setup .level-key{background:linear-gradient(#ffdd90,#e6ad55);color:#3d270c;border-color:#ffe3ae;font-weight:700;box-shadow:inset 0 1px #fff9dd,0 2px 5px #0004}
+.deck.setup .level-key .icon{color:inherit}
+.deck.setup .level-key:hover{background:#ffdfa0}
+#modal .ct-roster{display:grid;gap:9px;margin:17px 0 9px}
+#modal .ct-roster button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px;text-align:left;white-space:normal;background:linear-gradient(105deg,#ffe1a00f,#bd915409);border:1px solid #d7b07056;border-radius:14px;color:#ffe5b4}
+#modal .ct-roster button:is(:hover,[aria-pressed=true]){background:#d99d3522;border-color:#e9bc78}
+#modal .ct-roster .likeness{width:48px}
+.ct-roster b{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.35;letter-spacing:.04em}
+.ct-roster em,.ct-roster small{font:500 12px/1.5 system-ui,sans-serif;color:#e3bf82}
+.ct-roster span>span{display:block;margin-top:4px;line-height:1.6;font-size:13px;font-weight:400;color:#efe4d2}
+.ct-roster small{display:block;margin-top:5px}
+.ct-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#modal .ct-foot :is(a,button),#modal [data-ct-clear]{display:inline-flex;align-items:center;gap:3px;min-height:42px;font-size:14px;color:#ffda9d}
+#modal [data-ct-clear]{font-size:12px;color:#dfc7ac}
+#modal .ct-explain h3{font-size:25px;color:#ffdb9f}
+#modal .ct-explain .btn{margin-top:16px;background:linear-gradient(#ffe49e,#ebb257);color:#382409;border:none;width:100%}
+.ct-recap .ra-title{padding:14px 0;border-top:1px solid var(--line);margin-top:18px}
+@media(max-width:460px){
+  #modal .ct-roster button{gap:10px;padding:11px 9px}
+  #modal .ct-roster .likeness{width:37px}
+  .ct-roster b{font-size:16px}
+  #modal .ct-foot :is(a,button){font-size:13px}
+}
+.salon.ready .claim .ct-start .cast{background:var(--metal);color:#42250e;box-shadow:inset 0 0 0 3px #9160322b,0 3px 0 #844c17,0 7px 19px #05161291}
+.salon.ready .claim .ct-start .start-lesson{background:#0b2925d9;color:#ffe3af;border-color:#c6a365;box-shadow:0 4px 15px #040c0859}
+
+/* Both entrances on the two-player table share the same difficulty scale. */
+.level-stars{display:inline-flex;align-items:center;gap:4px;flex:none}
+.level-stars svg{width:18px;height:18px;fill:#fff0d52b}
+.level-stars svg.lit{fill:#ffce74}
+.room-view .opponent .level-badge{display:flex;align-items:center;gap:7px;color:#ffe3b2;font-weight:600;margin-top:1px}
+.salon .opponent .level-stars{gap:1px}
+.salon .opponent .level-stars svg{display:block;width:clamp(10px,1.55cqh,14px);height:auto}
+.salon .opponent .level-stars svg:not(.lit){fill:#eac88a47}
+#modal:has(.level-picker){width:min(422px,92vw);padding:22px 24px 12px;background:radial-gradient(ellipse at 0 0,#61432559,transparent 70%),linear-gradient(145deg,#2a221d,#181411)}
+.level-picker{display:grid;gap:9px;margin:17px 0 6px}
+.level-picker button{display:grid;grid-template-columns:auto 1fr auto 24px;gap:16px;align-items:center;text-align:left;padding:0 18px;min-height:clamp(50px,8svh,66px);border-radius:13px;color:#f9e7cb;background:#eebf7709;border:1px solid #dab57d38}
+.level-picker button:hover{border-color:#e6bb76;background:#efab4421}
+.level-picker .die{--size:28px;background:linear-gradient(#fffdf6,#ebd6b6);box-shadow:inset 0 -2px 1px #a98b62,0 2px 5px #0c080640}
+.level-picker b{font-size:18px;letter-spacing:.1em}
+.level-picker [aria-pressed=true]{color:#ffda90;border-color:#f4c475;background:linear-gradient(100deg,#da973633,#ecad4422);box-shadow:inset 0 0 16px #e49c340c}
+.level-mark{display:grid;place-items:center;aspect-ratio:1;border-radius:50%}
+.level-mark:not(:empty){background:linear-gradient(#ffe19c,#e3aa52);color:#38240e}
+.level-mark .icon{stroke-width:3}
+#modal .level-coach{display:flex;gap:7px;justify-content:center;align-items:center;font-size:14px;font-weight:500;color:#e9cc9f;min-height:44px;margin:0 auto}
+#modal .level-coach:hover{color:#ffdf95}
+@media (max-width:600px),(max-height:520px){
+  .salon .opponent .level-stars{display:none}
+  #modal:has(.level-picker){padding:16px 16px 8px}
+  .level-picker{gap:7px;margin:12px 0 4px}
+  .level-picker button{gap:11px;grid-template-columns:auto 1fr auto 21px;padding-inline:13px}
+  .level-picker b{font-size:16px}
+  .level-picker .die{--size:24px}
+  .level-picker .level-stars{gap:2px}
+  .level-picker .level-stars svg{width:16px;height:16px}
+}
+@media (max-height:520px) and (min-width:520px){
+  .room-view .opponent>span:not(.likeness){display:flex;align-items:center;gap:6px}
+  .room-view .opponent b em{display:none}
+  #modal:has(.level-picker){width:min(584px,96vw);max-height:95svh;padding:10px 15px}
+  .level-picker{grid-template-columns:1fr 1fr}
+  .level-picker button{min-height:46px;gap:7px;padding-inline:9px}
+  #modal .level-coach{position:absolute;bottom:14px;right:15px;width:calc(50% - 20px);min-height:46px}
+}
+@media (max-width:350px),(max-width:670px) and (max-height:520px){
+  .deck.setup .level-key .icon{display:none}
+  .deck.setup .desk-tools:has(.level-key){gap:5px}
+}
+
+
+#modal .ct-perfect{display:flex;align-items:center;justify-content:center;gap:8px;background:#f6d89a;color:#342311;min-height:42px;width:100%;border-radius:10px;margin-top:12px;font-size:15px;font-weight:650}
+#modal .ct-perfect:hover{background:#ffe7b2}
+#modal .ct-roster{margin-top:10px;gap:6px}
+#modal .ct-roster button{padding:9px 12px}
+#modal .ct-roster .likeness{width:39px}
+@media (max-height:670px){
+  #modal .ct-roster button{padding:6px 10px}
+  #modal .ct-roster .likeness{width:30px}
+}
+
+.deck .control .row [data-cmd="challenge"].nm-confirm{background:linear-gradient(#ffe79f,#dca24c);color:#321f0c;border-color:#ffdd86}
+.deck .control .row:has([data-cmd="challenge"].nm-confirm) [data-cmd="raise"]{background:#251b12;color:#f9d9a4;border:1px solid #977443;box-shadow:none}

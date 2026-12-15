@@ -1,0 +1,197 @@
+/* DiceLab study desk. The host supplies science.css, mast, dialog and icons. */
+.rx{font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;
+ --rx-lite:#f6f9fd;--rx-border:var(--line,#dde4ee);--rx-pad:clamp(16px,1.85vw,26px)}
+.rx p,.rx h2,.rx h3{margin:0}
+.rx .research-banner p{margin-top:6px}
+.rx h2{font-size:18px;font-weight:650;letter-spacing:-.02em}
+.rx small,.rx .quiet{font-size:13px;color:var(--muted)}
+.rx .rx-board{overflow:hidden}
+.rx .rx-top,.rx .rx-heading,.rx .rx-legend,.rx .rx-point,.rx .rx-note,
+.rx .rx-pair,.rx .rx-budget,.rx .rx-name,.rx .rx-metric{display:flex;align-items:center;gap:10px}
+.rx :is(.rx-top,.rx-heading,.rx-legend,.rx-point,.rx-pair,.rx-budget){justify-content:space-between}
+.rx :is(.rx-top,.rx-heading,.rx-legend,.rx-budget){flex-wrap:wrap}
+.rx .rx-top{border-bottom:1px solid var(--rx-border);padding:0 var(--rx-pad);gap:10px 16px}
+.rx .rx-metric{gap:clamp(18px,2.4vw,36px)}
+.rx .rx-metric button{position:relative;font-size:15px;color:var(--muted);font-weight:550;min-height:62px;white-space:nowrap}
+.rx .rx-metric button[aria-pressed=true],.rx .rx-metric button:hover{color:var(--blue)}
+.rx .rx-metric button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;background:var(--blue);height:3px;border-radius:3px}
+.rx .rx-top .ra-filter{height:34px;font-size:13px;max-width:min(100%,290px)}
+.rx .rx-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,24%,325px)}
+.rx .rx-plot{padding:20px var(--rx-pad) 13px;min-width:0}
+.rx .rx-heading h2{margin-right:auto}
+.rx .rx-legend{justify-content:flex-start;gap:8px 20px;padding:10px 0 6px}
+.rx .rx-name{font-size:13px;font-weight:550;color:#344969;gap:8px;white-space:nowrap}
+.rx .rx-name:hover,.rx .ra-link:hover{color:var(--blue)}
+.rx .rx-key{align-items:center;justify-content:center;display:inline-flex;width:21px;height:2px;background:var(--series)}
+.rx .rx-key:after{content:"";height:7px;width:7px;background:var(--series);border:1px solid white;border-radius:50%}
+.rx .rx-key.s1:after{border-radius:1px}
+.rx .rx-key.s2:after{border-radius:1px;transform:rotate(45deg)}
+.rx .rx-chart{display:block;width:100%;height:284px;touch-action:pan-y;cursor:crosshair}
+.rx .rx-chart text{fill:#526986;font-size:12px}
+.rx .rx-chart .rx-mark{fill:#6b4b27;font-weight:550}
+.rx .rx-detail{background:linear-gradient(#f5f9ff,#fcfdff);border-left:1px solid var(--rx-border);padding:19px clamp(14px,1.7vw,24px)}
+.rx .rx-point button{height:30px;width:30px;display:grid;place-items:center;background:white;border:1px solid #d4dfef;color:#2852a7;border-radius:8px}
+.rx .rx-point button:disabled{opacity:.38}
+.rx .rx-point b{font-size:17px;letter-spacing:-.01em}
+.rx .rx-ref{display:flex;justify-content:space-between;align-items:center;padding:11px 0;color:#536883;font-size:13px}
+.rx .rx-ref button{color:var(--blue);font-size:13px}
+.rx .rx-pair{border-top:1px solid var(--rx-border);padding:12px 0;gap:5px}
+.rx .rx-score{text-align:right;line-height:1.45}
+.rx .rx-score b{font-size:20px;letter-spacing:-.025em;display:block}
+.rx .rx-score small{font-size:12px}
+.rx .rx-info{font-size:13px;line-height:1.65;color:#415979;border-top:1px solid var(--rx-border);padding-top:12px}
+.rx .rx-note{font-size:13px;color:#536882;line-height:1.7;border-top:1px solid var(--rx-border);padding:13px var(--rx-pad);align-items:flex-start}
+.rx .rx-note svg{margin-top:3px;flex-shrink:0}
+.rx .rx-results{margin-top:19px;padding:20px var(--rx-pad)}
+.rx .rx-scroll{overflow:auto;margin:13px 0;overscroll-behavior-inline:contain}
+.rx table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+.rx :is(td,th){border-bottom:1px solid var(--rx-border);padding:6px 12px;font-weight:500;text-align:right}
+.rx thead th{background:#f4f7fb;font-size:13px;color:var(--muted);padding-block:10px}
+.rx tr th:first-child{text-align:left}
+.rx td button{font-size:14px;border:1px solid transparent;padding:5px 9px;min-width:72px;border-radius:6px;white-space:nowrap}
+.rx td button:hover,.rx td button[aria-pressed=true]{color:var(--blue);border-color:#aec6f6;background:#eef4ff}
+.rx .rx-final{font-size:12px;background:#e7f0ff;color:#2353b6;border-radius:5px;padding:2px 6px;margin-left:7px}
+.rx .rx-best{color:#097970;font-weight:650}
+.rx .rx-budget{padding:12px 0 0;margin-top:16px;border-top:1px solid var(--line);color:#516784;font-size:13px}
+.rx .rx-budget b{color:var(--ink)}
+.rx .rx-alert{color:#963e13;font-size:14px;padding:8px 0}
+.rx .rx-source{padding-top:12px;color:var(--muted);font-size:13px;line-height:1.7}
+.rx .rx-detail [aria-pressed=true]{color:var(--blue)}
+.rx .rx-detail .rx-name{font-weight:630}
+.rx .ra-link {white-space:nowrap}
+.rx .rx-version{padding:13px 16px;background:var(--rx-lite);border-radius:9px;font-size:14px;line-height:1.8}
+.rx .rx-version p{margin:5px 0}
+.rx .rx-version small{overflow-wrap:anywhere}
+.rx .rx-version summary{cursor:pointer;color:var(--blue);font-size:13px}
+.rx .rx-version pre{font-size:12px;line-height:1.65;white-space:pre;overflow:auto;padding:12px;background:white;border:1px solid var(--line);color:#263c5e;max-height:320px}
+.rx input[hidden],.rx div[hidden]{display:none}
+@media(max-width:890px){
+ .rx .rx-grid{grid-template-columns:minmax(0,1fr)}
+ .rx .rx-detail{border-left:none;border-top:1px solid var(--rx-border);padding:14px var(--rx-pad)}
+ .rx .rx-point{max-width:265px;margin:auto}
+ .rx .rx-score b{font-size:18px}
+ .rx .rx-scores{display:flex;flex-wrap:wrap;gap:5px 14px}
+ .rx .rx-pair{flex:1;flex-direction:column;min-width:94px;align-items:flex-start;padding:8px 0}
+ .rx .rx-score{text-align:left}
+ .rx .rx-top{padding-bottom:10px;padding-top:10px}
+ .rx .rx-metric button{min-height:36px}
+ .rx .rx-metric button[aria-pressed=true]:after{bottom:-2px}
+}
+@media(max-width:600px){
+ .rx h2{font-size:16px}
+ .rx .rx-metric{gap:18px}
+ .rx .rx-metric button{font-size:14px}
+ .rx .rx-legend{gap:8px 12px}
+ .rx .rx-legend button{font-size:12px}
+ .rx .rx-chart{height:225px}
+ .rx .rx-chart text{font-size:11px}
+ .rx .rx-scores{gap:4px}
+ .rx .rx-pair{min-width:81px}
+ .rx .rx-name{font-size:12px;gap:5px}
+ .rx .rx-score b{font-size:16px}
+ .rx .rx-results{padding-block:16px}
+ .rx .rx-heading .quiet{font-size:12px}
+ .rx .rx-version{padding:10px 12px}
+ .rx .rx-version small{font-size:12px}
+ .rx .rx-plot{padding-top:15px}
+ .rx .rx-note{font-size:12px}
+ .rx td,.rx th{padding-inline:5px}
+ .rx tr th:first-child{position:sticky;left:0;background:#fff}
+ .rx thead tr th:first-child{background:#f4f7fb}
+ .rx .rx-top .ra-filter{width:100%;max-width:none}
+}
+
+.rx p.rx-finding{margin:3px 0 14px;font-size:14px;color:#455d7d;line-height:1.7}
+.rx .rx-finding b{color:var(--ink);margin-right:.45em}
+.rx .rx-metric button:disabled{opacity:.48;cursor:default}
+.rx tbody th:first-child{background:transparent;color:var(--ink)}
+@media(max-width:600px){
+ .rx tbody th:first-child{background:white}
+ .rx .rx-metric{gap:14px}
+}
+@media(max-width:355px){.rx .rx-metric button{font-size:13px}.rx .rx-metric{gap:11px}}
+@media(max-width:485px){
+ .research-banner .ra-tools:has(a[href="#research"]){display:grid;grid-template-columns:auto auto auto;gap:5px;width:100%}
+ .research-banner .ra-tools:has(a[href="#research"]) .ra-button{padding:0 5px;gap:4px;justify-content:center;min-width:0;font-size:clamp(12px,3.32vw,14px)}
+}
+@media(max-width:376px){.research-banner .ra-tools:has(a[href="#research"]) .ra-button .icon{display:none}}
+
+/* One archived game, labelled by actor instead of position in the turn order. */
+.rx .rx-log{padding:19px var(--rx-pad);margin-top:19px}
+.rx .rx-tools,.rx .rx-log-context,.rx .rx-track{display:flex;align-items:center;flex-wrap:wrap;gap:10px 17px}
+.rx .rx-log .rx-tools{gap:9px}
+.rx .rx-log .ra-filter{height:34px;min-width:70px}
+.rx .rx-log .rx-point{gap:8px;color:#415979}
+.rx [data-game-number]{width:63px;height:34px;text-align:center;border-radius:7px;border:1px solid #cedbec;font-weight:600;color:var(--ink);cursor:text;appearance:textfield}
+.rx [data-game-number]::-webkit-inner-spin-button{appearance:none}
+.rx .rx-log-context{margin:9px 0 13px;color:var(--muted);font-size:13px}
+.rx .rx-log-context b{color:var(--ink)}
+.rx .rx-plan{line-height:1.7}
+.rx .rx-other-plan{display:inline-block;margin-right:5px;margin-left:20px}
+.rx .rx-tip{font-size:13px;margin-top:4px;line-height:1.65;color:var(--muted)}
+.rx .rx-track{list-style:none;margin:15px 0 0;padding:0;gap:12px 23px}
+.rx .rx-track li{position:relative;border-radius:8px;background:#f2f5fa;color:#233853;flex:1 1 136px;max-width:202px;padding:11px 14px}
+.rx .rx-track .rx-own{background:#edf3ff;color:#204fae}
+.rx .rx-track li:not(:last-child):after{content:"›";position:absolute;top:50%;right:-16px;transform:translateY(-50%);color:#7d92ae;font-size:23px}
+.rx .rx-track strong{display:block;font-size:17px;margin-top:5px}
+.rx .rx-track .rx-own small{color:#295cca}
+.rx .rx-log [data-skip]{white-space:normal;font-size:13px;text-align:left;margin-top:15px}
+.rx .rx-log [hidden],.rx .rx-log[hidden]{display:none}
+@media(max-width:600px){
+ .rx .rx-log .rx-tools{width:100%;justify-content:space-between}
+ .rx .rx-log .rx-point{gap:5px}
+ .rx .rx-log .ra-filter{min-width:56px}
+ .rx .rx-track{display:grid;gap:5px}
+ .rx .rx-track li{max-width:none;display:flex;gap:5px;align-items:center;justify-content:space-between;padding:9px 12px}
+ .rx .rx-track li:not(:last-child):after{content:none}
+ .rx .rx-track strong{font-size:15px;margin:0}
+ .rx .rx-log-context{gap:4px 9px}
+ .rx .rx-other-plan{display:block;margin:2px 0 0}
+}
+
+/* Multi-match imports. Summary rates are paired by batch. The lower chart
+   remains the trace of one selected match. */
+.rx .rx-series{padding:19px var(--rx-pad) 16px;overflow-wrap:anywhere}
+.rx .rx-sr-tools{display:grid;grid-template-columns:minmax(145px,2fr) repeat(2,minmax(108px,1fr)) minmax(204px,1.2fr);gap:10px 15px;margin:16px 0;color:var(--muted);font-size:13px}
+.rx .rx-sr-tools label{min-width:0}
+.rx .rx-sr-tools .ra-filter,.rx .rx-sr-range>div{height:36px;margin-top:5px}
+.rx .rx-sr-range>div{display:flex;align-items:center;gap:6px}
+.rx .rx-sr-range input{flex:1;min-width:0;width:75px;height:100%;border:1px solid #d2dbe8;border-radius:9px;color:var(--ink);text-align:center;font-size:14px;font-variant-numeric:tabular-nums;appearance:textfield}
+.rx .rx-sr-range input::-webkit-inner-spin-button{appearance:none}
+.rx .rx-sr-tools select:disabled{opacity:.65;cursor:default}
+.rx .rx-sr-count{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;font-size:15px;font-weight:600;border-top:1px solid var(--rx-border);padding-top:15px}
+.rx .rx-sr-count small{font-weight:400}
+.rx .rx-sr-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.rx .rx-sr-window{padding:14px 17px;min-width:0;background:var(--rx-lite);border-radius:11px}
+.rx .rx-sr-window:only-child{grid-column:1/-1}
+.rx .rx-sr-window[data-sr-focus]{background:#eff5ff}
+.rx .rx-sr-window .rx-heading{gap:3px 9px;margin-bottom:10px}
+.rx .rx-sr-score{display:grid;grid-template-columns:max-content 1fr 73px 74px;gap:9px;align-items:center;font-size:13px;text-align:right;margin-top:5px}
+.rx .rx-sr-score b{font-size:16px}
+.rx .rx-sr-bar,.rx .rx-sr-bar i{display:block;border-radius:4px;background:#dbe4f3;height:6px}
+.rx .rx-sr-window p{font-weight:600;color:#244e95;font-size:14px;margin-top:10px}
+.rx .rx-sr-foot{display:flex;align-items:center;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;margin-top:12px}
+.rx .rx-sr-foot button{font-size:13px;color:var(--blue);min-height:28px}
+.rx .rx-sr-foot button[hidden]{display:none}
+.rx .rx-single{margin:24px 0 10px;scroll-margin-top:12px}
+.rx .rx-results .ra-filter{height:34px}
+.rx .rx-version p{overflow-wrap:anywhere}
+@media(max-width:860px){
+  .rx .rx-sr-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rx .rx-sr-range,.rx .rx-sr-tools label:first-child{grid-column:1/-1}
+  .rx .rx-sr-windows{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .rx .rx-series{padding-block:15px}
+  .rx .rx-series>.rx-heading{gap:3px 12px}
+  .rx .rx-sr-tools{gap:8px 12px;margin:12px 0}
+  .rx .rx-sr-window{padding:12px}
+  .rx .rx-sr-score{grid-template-columns:max-content 1fr 60px 62px;gap:6px}
+  .rx .rx-sr-score b{font-size:14px}
+  .rx .rx-sr-count{font-size:14px;padding-top:12px}
+  .rx .rx-sr-window p{font-size:13px}
+  .rx .rx-series small{font-size:12px}
+}
+
+.rx .rx-ci{display:block;margin-top:5px;color:#485e7c;font-size:13px;line-height:1.7}
+.rx .rx-ci b{font-weight:650}

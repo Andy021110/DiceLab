@@ -1,0 +1,28 @@
+best pure vs 15 coach-scout [65.383733, 65.243644, 65.523823]
+best pure vs 16 coach-scout [64.42225, 64.290916, 64.553584]
+oracle [67.26925, 67.191488, 67.347012]
+gain [2.847, 2.696324, 2.997676]
+guard coach-guard 50.0 51.767
+worst vs scout last-43 47.016
+full-17 coach-scout 67.504
+two-17 last-17 53.44
+last-17 coach-scout 79.104
+full-29 coach-scout 86.726
+two-29 coach-read 91.313
+last-29 coach-scout 74.638
+full-43 coach-read 85.148
+two-43 coach-scout 86.248
+last-43 two-17 54.307
+full-17-s100 full-43 58.303
+full-17-s400 last-29 59.057
+full-17-s1200 last-17 57.114
+coach-net last-17 65.526
+coach-guard coach-guard 50.0
+coach-read coach-guard 54.896
+coach-scout last-43 52.984
+uniform 50.0
+test slice(500, None, None) choice coach-scout [64.524375, 64.343015, 64.705735] oracle [67.281875, 67.173214, 67.390536] gain [2.7575, 2.544348, 2.970652]
+test slice(None, 500, None) choice coach-scout [64.320125, 64.130358, 64.509892] oracle [67.254625, 67.143382, 67.365868] gain [2.9345, 2.721792, 3.147208]
+oracle except guard vs guard 48.233
+15 original slice(None, None, None) base [65.383733, 65.243644, 65.523823] oracle [68.1038, 68.023731, 68.183869] gain [2.720067, 2.565617, 2.874516]
+15 original slice(500, None, None) base [65.492667, 65.299216, 65.686117] oracle [68.077467, 67.965222, 68.189711] gain [2.5848, 2.365404, 2.804196]

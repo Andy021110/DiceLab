@@ -1,0 +1,15 @@
+{
+  "season": "demo-01",
+  "commitment": "a87b124a7c12672abf5726b2724e23d2fd17fb9c9480d07705d29b5fbd21102f",
+  "gamesPerOpponent": 100,
+  "roster": [
+    {
+      "project": "card-3e6899d9cc31619f",
+      "digest": "3e6899d9cc31619f7411e3054f1ddc14bb1d2efa872c3197311acc5502b7d447"
+    },
+    {
+      "project": "card-32dc09eafa964c80",
+      "digest": "32dc09eafa964c80c5598a85d5c29f743be44e40e09b14f6cfbdf428529fd757"
+    }
+  ]
+}

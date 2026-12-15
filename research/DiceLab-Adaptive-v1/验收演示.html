@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对手换招后，记忆有用吗？ · DiceLab</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#142f35;background:#f4f6f3;line-height:1.6;font-variant-numeric:tabular-nums}main{max-width:980px;margin:auto;padding:32px 24px 56px}
+header,.row,.labels,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-weight:650;border-bottom:1px solid #cdd9d6;padding-bottom:16px}small,footer,p{color:#50696a}p{margin:6px 0 20px;font-size:15px}
+i{font-style:normal;color:#057968}h1{font-size:clamp(25px,4vw,35px);margin:26px 0 0;letter-spacing:-1px}h2{font-size:18px;margin:0}section{margin:16px 0;border:1px solid #d4dfdb;padding:22px 26px;background:white;border-radius:14px}button{border:0;padding:7px 12px;background:#ebf1ef;color:#244c50;border-radius:8px;cursor:pointer;font-size:14px}button[aria-pressed=true]{background:#123e40;color:white}
+table{margin:12px 0;border-collapse:collapse;width:100%;text-align:right;font-size:15px}td,th{padding:10px 5px;border-bottom:1px solid #edf1f1}th{color:#637878;font-size:13px;font-weight:500}td:first-child,th:first-child{text-align:left}td:nth-child(3){font-size:20px;font-weight:650}tbody tr:first-child{color:#037e69}
+#summary{font-size:15px;display:block;color:#213f41}.swatch{display:inline-block;height:10px;width:10px;margin-right:5px;border-radius:2px}.labels{justify-content:start;font-size:13px;color:#355358;gap:18px;margin:8px 0}.halves{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:7px 0 0 35px;font-size:13px;color:#426567}
+canvas{display:block;width:100%;height:212px;touch-action:pan-y}input{width:100%;accent-color:#15665c;cursor:pointer;margin:8px 0}.range{padding-left:35px}.line{font-size:14px;color:#2e4a4d;background:#f3f7f6;border-radius:10px;padding:12px;margin-top:10px}.line strong{color:#095d53}#detail{font-size:15px}footer{font-size:13px}footer a{color:#076c5a}
+@media(max-width:600px){main{padding:16px 12px 28px}section{padding:14px}td,th{padding:8px 1px;font-size:13px}td:nth-child(3){font-size:17px}.labels{gap:8px}header small{font-size:12px}p{font-size:14px}.extra{display:none}button{padding:6px 9px}.halves{font-size:12px}}
+</style>
+<main>
+<header><span><i>●</i>　DiceLab　/　自适应赛场</span><small>接口验收　·　离线回放　v1</small></header>
+<h1>对手换招后，记忆有用吗？</h1>
+<p>三组程序用相同的 5,000 组骰子和先后手顺序。第 2,501 局起，陪练从 PPO-17 换为概率策略，参赛程序不会收到通知。</p>
+<section>
+<div class="row"><h2>同场对照</h2><div id="tabs" role="group" aria-label="查看分段成绩"><button aria-pressed="true">全场</button> <button aria-pressed="false">换招前</button> <button aria-pressed="false">换招后</button></div></div>
+<table><thead><tr><th>我方策略</th><th>胜局</th><th>胜率</th><th class="extra">选四个 1 的比例</th></tr></thead><tbody id="table"></tbody></table>
+<div id="summary" aria-live="polite"></div>
+</section>
+<section>
+<div class="row"><h2>有记忆的程序如何变招</h2><button id="jump">定位切换点</button></div>
+<div class="labels"><span><i class="swatch" style="background:#198b78"></i>选择「四个 1」的比例</span><span><i class="swatch" style="background:#b75015"></i>每 100 局的胜率</span></div>
+<div class="halves"><span>PPO-17 陪练</span><span>概率型陪练</span></div>
+<canvas id="plot" aria-label="每100局的选招比例和胜率，拖动下方滑块查看具体数字"></canvas>
+<div class="range"><input type="range" min="0" max="49" step="1" value="25" id="pick" aria-label="每100局一段"></div>
+<div class="line" id="detail" aria-live="polite"></div>
+</section>
+<section>
+<h2>怎样解读这场比赛</h2>
+<p>程序从「四个 1」与「按概率叫骰」中选一招，用最近 80 局的胜负更新判断。对手变招后，它选择「四个 1」的比例从前半场的 <span id="before"></span> 降到后半场的 <span id="after"></span>。</p>
+<p style="margin:0">后半场，学习程序胜率 <span id="second"></span>，固定概率策略为 <span id="base"></span>。学习程序还在尝试偶尔获胜的另一招。这个样例能验证换招、记忆与重放机制，对策略强弱的判断仍需更多独立比赛。</p>
+</section>
+<footer>另有 500 局双方同时学习的接口检查。合计 15,500 局已逐局复核，重放结果与最终记忆一致。<br>附带文件　<a href="README.md">设计说明</a>　 <a href="results.json">汇总数据</a>　 <a href="examples/learner.py">参赛样例</a></footer>
+</main>
+<script>
+const data=[
+  {
+    "status": "finished",
+    "games": 5000,
+    "limit": 5000,
+    "wins_A": 2513,
+    "rate_A": 0.5026,
+    "hash": "37bc78bbaeac44c689a44f926c5d3e1ad10782620cf325ceb4c7c40493375630",
+    "verified": true,
+    "replayed": true,
+    "tags_A": {
+      "0": 2026,
+      "1": 2974
+    },
+    "id": "learning",
+    "config": {
+      "a": "examples/learner.py",
+      "b": "full-17",
+      "games": 5000,
+      "seed": 151215,
+      "after": 2500,
+      "then": "../DiceLab-Challenge/examples/probability.py",
+      "reset_a": false
+    },
+    "blocks": [
+      [
+        56,
+        72
+      ],
+      [
+        61,
+        73
+      ],
+      [
+        63,
+        70
+      ],
+      [
+        56,
+        76
+      ],
+      [
+        58,
+        86
+      ],
+      [
+        59,
+        69
+      ],
+      [
+        52,
+        74
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        63,
+        85
+      ],
+      [
+        50,
+        57
+      ],
+      [
+        58,
+        42
+      ],
+      [
+        57,
+        59
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        53,
+        85
+      ],
+      [
+        48,
+        63
+      ],
+      [
+        49,
+        70
+      ],
+      [
+        65,
+        69
+      ],
+      [
+        50,
+        62
+      ],
+      [
+        56,
+        68
+      ],
+      [
+        65,
+        88
+      ],
+      [
+        62,
+        65
+      ],
+      [
+        60,
+        70
+      ],
+      [
+        56,
+        59
+      ],
+      [
+        57,
+        59
+      ],
+      [
+        53,
+        64
+      ],
+      [
+        39,
+        15
+      ],
+      [
+        37,
+        16
+      ],
+      [
+        48,
+        10
+      ],
+      [
+        49,
+        13
+      ],
+      [
+        44,
+        11
+      ],
+      [
+        40,
+        12
+      ],
+      [
+        41,
+        14
+      ],
+      [
+        49,
+        13
+      ],
+      [
+        49,
+        13
+      ],
+      [
+        50,
+        10
+      ],
+      [
+        33,
+        15
+      ],
+      [
+        47,
+        11
+      ],
+      [
+        42,
+        12
+      ],
+      [
+        40,
+        18
+      ],
+      [
+        52,
+        15
+      ],
+      [
+        48,
+        11
+      ],
+      [
+        35,
+        15
+      ],
+      [
+        38,
+        15
+      ],
+      [
+        37,
+        13
+      ],
+      [
+        46,
+        14
+      ],
+      [
+        37,
+        17
+      ],
+      [
+        46,
+        12
+      ],
+      [
+        55,
+        16
+      ],
+      [
+        49,
+        9
+      ],
+      [
+        47,
+        14
+      ]
+    ]
+  },
+  {
+    "status": "finished",
+    "games": 5000,
+    "limit": 5000,
+    "wins_A": 2015,
+    "rate_A": 0.403,
+    "hash": "a2d57b0dfde664ba052922662718d9529dcb3126d7484c9ad8290f49aae3ce02",
+    "verified": true,
+    "replayed": true,
+    "tags_A": {
+      "0": 2516,
+      "1": 2484
+    },
+    "id": "reset",
+    "config": {
+      "a": "examples/learner.py",
+      "b": "full-17",
+      "games": 5000,
+      "seed": 151215,
+      "after": 2500,
+      "then": "../DiceLab-Challenge/examples/probability.py",
+      "reset_a": true
+    },
+    "blocks": [
+      [
+        53,
+        45
+      ],
+      [
+        58,
+        56
+      ],
+      [
+        52,
+        49
+      ],
+      [
+        55,
+        37
+      ],
+      [
+        53,
+        48
+      ],
+      [
+        53,
+        52
+      ],
+      [
+        49,
+        60
+      ],
+      [
+        54,
+        51
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        58,
+        51
+      ],
+      [
+        56,
+        43
+      ],
+      [
+        52,
+        49
+      ],
+      [
+        53,
+        51
+      ],
+      [
+        44,
+        47
+      ],
+      [
+        50,
+        58
+      ],
+      [
+        55,
+        51
+      ],
+      [
+        51,
+        47
+      ],
+      [
+        54,
+        58
+      ],
+      [
+        57,
+        51
+      ],
+      [
+        51,
+        53
+      ],
+      [
+        60,
+        52
+      ],
+      [
+        54,
+        49
+      ],
+      [
+        54,
+        44
+      ],
+      [
+        57,
+        52
+      ],
+      [
+        43,
+        50
+      ],
+      [
+        24,
+        53
+      ],
+      [
+        22,
+        53
+      ],
+      [
+        27,
+        51
+      ],
+      [
+        36,
+        42
+      ],
+      [
+        25,
+        48
+      ],
+      [
+        21,
+        58
+      ],
+      [
+        23,
+        56
+      ],
+      [
+        35,
+        46
+      ],
+      [
+        30,
+        47
+      ],
+      [
+        28,
+        46
+      ],
+      [
+        27,
+        51
+      ],
+      [
+        18,
+        58
+      ],
+      [
+        22,
+        49
+      ],
+      [
+        25,
+        53
+      ],
+      [
+        33,
+        46
+      ],
+      [
+        28,
+        56
+      ],
+      [
+        28,
+        55
+      ],
+      [
+        32,
+        49
+      ],
+      [
+        24,
+        48
+      ],
+      [
+        30,
+        51
+      ],
+      [
+        29,
+        54
+      ],
+      [
+        25,
+        44
+      ],
+      [
+        34,
+        45
+      ],
+      [
+        32,
+        52
+      ],
+      [
+        29,
+        49
+      ]
+    ]
+  },
+  {
+    "status": "finished",
+    "games": 5000,
+    "limit": 5000,
+    "wins_A": 2369,
+    "rate_A": 0.4738,
+    "hash": "a66279346187f03fa90388ca78d649e5f58a4872b01bca4e8d55fa71d69e450e",
+    "verified": true,
+    "replayed": true,
+    "tags_A": {
+      "None": 5000
+    },
+    "id": "fixed",
+    "config": {
+      "a": "../DiceLab-Challenge/examples/probability.py",
+      "b": "full-17",
+      "games": 5000,
+      "seed": 151215,
+      "after": 2500,
+      "then": "../DiceLab-Challenge/examples/probability.py",
+      "reset_a": false
+    },
+    "blocks": [
+      [
+        45,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        49,
+        0
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        41,
+        0
+      ],
+      [
+        44,
+        0
+      ],
+      [
+        41,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        40,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        49,
+        0
+      ],
+      [
+        37,
+        0
+      ],
+      [
+        47,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        53,
+        0
+      ],
+      [
+        41,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        36,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        44,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        55,
+        0
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        42,
+        0
+      ],
+      [
+        50,
+        0
+      ],
+      [
+        58,
+        0
+      ],
+      [
+        48,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        47,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        38,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        46,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        53,
+        0
+      ],
+      [
+        42,
+        0
+      ],
+      [
+        47,
+        0
+      ],
+      [
+        44,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        60,
+        0
+      ],
+      [
+        55,
+        0
+      ],
+      [
+        51,
+        0
+      ]
+    ]
+  },
+  {
+    "status": "finished",
+    "games": 500,
+    "limit": 500,
+    "wins_A": 226,
+    "rate_A": 0.452,
+    "hash": "41301974611e85a5b216b62594d0d51fa302ed044552e1f907377dec25d6b116",
+    "verified": true,
+    "replayed": true,
+    "tags_A": {
+      "0": 97,
+      "1": 403
+    },
+    "id": "mirror",
+    "config": {
+      "a": "examples/learner.py",
+      "b": "examples/learner.py",
+      "games": 500,
+      "seed": 151216,
+      "after": null,
+      "then": null,
+      "reset_a": false
+    },
+    "blocks": [
+      [
+        64,
+        13
+      ],
+      [
+        42,
+        21
+      ],
+      [
+        36,
+        16
+      ],
+      [
+        41,
+        31
+      ],
+      [
+        43,
+        16
+      ]
+    ]
+  }
+], $=id=>document.getElementById(id), labels=['保留最近 80 局','每局清空记忆','固定概率策略'];
+const buttons=[...document.querySelectorAll('#tabs button')];
+function display(index){
+ const [a,b]=[[0,50],[0,25],[25,50]][index],n=b-a;
+ buttons.forEach((bt,i)=>bt.setAttribute('aria-pressed',i===index?'true':'false'));
+ const scores=data.slice(0,3).map(s=>s.blocks.slice(a,b).reduce((r,x)=>[r[0]+x[0],r[1]+x[1]],[0,0]));
+ $('table').innerHTML=scores.map(([w,k],i)=>'<tr><td>'+labels[i]+'</td><td>'+w+'</td><td>'+(w/n).toFixed(2)+'%</td><td class="extra">'+(i===2?'—':(k/n).toFixed(2)+'%')+'</td></tr>').join('');
+ const diff=i=>{const d=(scores[0][0]-scores[i][0])/n;return (d>=0?'高 ':'低 ')+Math.abs(d).toFixed(2)+' 个百分点'};
+ $('summary').textContent='保留记忆比清空记忆'+diff(1)+'，比固定策略'+diff(2)+'。';
+}
+buttons.forEach((bt,i)=>bt.onclick=()=>display(i));display(0);
+const canvas=$('plot'),slider=$('pick'),values=data[0].blocks;
+function half(k,i,j){return (data[k].blocks.slice(i,i+25).reduce((a,x)=>a+x[j],0)/25).toFixed(2)+'%'}
+$('before').textContent=half(0,0,1);$('after').textContent=half(0,25,1);
+$('second').textContent=half(0,25,0);$('base').textContent=half(2,25,0);
+function paint(){
+ const w=canvas.clientWidth,h=212,pr=window.devicePixelRatio||1;
+ canvas.width=w*pr;canvas.height=h*pr;
+ const c=canvas.getContext('2d');c.scale(pr,pr);
+ const bw=(w-36)/50, X=i=>36+(i+.5)*bw,Y=v=>201-1.9*v;
+ const idx=+slider.value;
+ c.fillStyle='#f4f7fa';c.fillRect(X(24.5),11,25*bw,190);
+ c.textAlign='right';c.font='11px system-ui';
+ for(let p=0;p<=100;p+=25){
+   c.fillStyle='#587479';c.fillText(p+'%',30,Y(p)+4);
+   c.strokeStyle='#dce7e5';c.beginPath();c.moveTo(36,Y(p));c.lineTo(w,Y(p));c.stroke();
+ }
+ values.forEach((row,i)=>{c.fillStyle=i===idx?'#06685c':'#59aa99';c.fillRect(X(i)-bw*.38,Y(row[1]),bw*.76,201-Y(row[1]))});
+ c.strokeStyle='#b75015';c.lineWidth=2;c.beginPath();values.forEach((r,i)=>i?c.lineTo(X(i),Y(r[0])):c.moveTo(X(i),Y(r[0])));c.stroke();
+ c.strokeStyle='#183f43';c.lineWidth=1.4;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(24.5),11);c.lineTo(X(24.5),201);c.stroke();
+ c.fillStyle='#963700';c.beginPath();c.arc(X(idx),Y(values[idx][0]),4,0,Math.PI*2);c.fill();
+ $('detail').innerHTML='<strong>第 '+(idx*100+1)+'–'+((idx+1)*100)+' 局</strong><span>选四个 1　'+values[idx][1]+' 次</span><span>胜率　'+values[idx][0]+'%</span>';
+}
+canvas.onclick=e=>{slider.value=Math.max(0,Math.min(49,Math.floor((e.offsetX-36)*50/(canvas.clientWidth-36))));paint()};
+slider.oninput=paint;$('jump').onclick=()=>{slider.value=25;paint();display(2)};
+window.addEventListener('resize',paint);paint();
+</script></html>

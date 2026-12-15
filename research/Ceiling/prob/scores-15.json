@@ -1,0 +1,53 @@
+{
+  "threshold": 0.15,
+  "states": 4155,
+  "choices": 114796,
+  "first": {
+    "wins": 54656996,
+    "total": 60466176,
+    "pct": 90.39267837939677
+  },
+  "second": {
+    "wins": 55864996,
+    "total": 60466176,
+    "pct": 92.39048951929753
+  },
+  "equal": {
+    "wins": 110521992,
+    "total": 120932352,
+    "pct": 91.39158394934715
+  },
+  "opening": {
+    "13": 26,
+    "14": 7650,
+    "15": 60,
+    "17": 40
+  },
+  "conditioned": [
+    {
+      "threshold": 0.15,
+      "first": {
+        "wins": 54656996,
+        "total": 60466176,
+        "pct": 90.39267837939677
+      },
+      "second": {
+        "wins": 55864996,
+        "total": 60466176,
+        "pct": 92.39048951929753
+      },
+      "equal": {
+        "wins": 110521992,
+        "total": 120932352,
+        "pct": 91.39158394934715
+      }
+    }
+  ],
+  "validation": {
+    "verified": true,
+    "handPairs": 127008,
+    "actions": 891866,
+    "historyCount": 2087,
+    "engineSHA256": "a1b50cddc5857505ae6791dba030017b5492ccc2f73c508e278565a900a9b332"
+  }
+}

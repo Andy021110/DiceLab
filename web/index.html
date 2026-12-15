@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161110">
+<title>DiceLab · 吹牛骰实验室</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="club.css">
+<link rel="stylesheet" href="roll.css">
+<link rel="stylesheet" href="science.css">
+<link rel="stylesheet" href="curves.css">
+<link rel="stylesheet" href="lens.css">
+<link rel="stylesheet" href="analysis.css">
+<link rel="stylesheet" href="branch.css">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="research.css">
+<link rel="stylesheet" href="next-move.css">
+<link rel="stylesheet" href="coach.css">
+<link rel="stylesheet" href="coach-table.css">
+<link rel="stylesheet" href="coach-report.css">
+<link rel="stylesheet" href="tracks.css">
+<link rel="stylesheet" href="round-robin.css">
+<link rel="stylesheet" href="benchmark.css">
+</head>
+<body>
+<header>
+  <div class="shell mast">
+    <a href="#play" class="brand" aria-label="DiceLab 对战桌">
+      <svg width="37" height="40" viewBox="0 0 46 50" fill="none" aria-hidden="true">
+        <path fill="#0e7766" d="M21.4 1.5a4 4 0 0 1 3.3 0l18.2 9.7L23 21.9 3 11.2z"/>
+        <path fill="#07554c" d="M1.6 14l19.9 10.7v23L3.3 37.8q-1.7-.9-1.7-3z"/>
+        <path fill="#083e3c" d="M44.4 14L24.5 24.7v23l18.2-9.9q1.7-.9 1.7-3z"/>
+        <ellipse cx="23" cy="11.5" rx="5.3" ry="3.0" fill="#f9da83"/>
+        <g fill="white">
+          <ellipse cx="7.6" cy="23.7" rx="2.2" ry="2.7" transform="rotate(-24 7.6 23.7)"/><ellipse cx="15.4" cy="37.5" rx="2.2" ry="2.7" transform="rotate(-24 15.4 37.5)"/>
+          <ellipse cx="30" cy="38" rx="2.2" ry="2.65" transform="rotate(25 30 38)"/><ellipse cx="34.5" cy="30.7" rx="2.2" ry="2.65" transform="rotate(25 34.5 30.7)"/><ellipse cx="39" cy="23.4" rx="2.2" ry="2.65" transform="rotate(25 39 23.4)"/>
+        </g>
+      </svg>DiceLab
+    </a>
+    <nav aria-label="主导航"></nav>
+    <div class="mast-right">
+      <button class="lab-guide" data-cmd="guide">研究方法</button>
+      <button class="icon-only" type="button" data-cmd="jazz" aria-pressed="false"></button>
+      <button class="icon-only" type="button" data-cmd="sound"></button>
+      <button class="icon-only" type="button" data-cmd="expand" aria-label="进入全屏"></button>
+      <button type="button" class="help" data-cmd="rules" aria-label="玩法说明">玩法说明</button>
+    </div>
+  </div>
+</header>
+<div id="lab-nav" role="navigation" aria-label="实验室栏目" hidden></div>
+<main class="shell" id="app"><p>正在载入本地模型…</p></main>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="announce" class="visually-hidden" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="compare.js"></script>
+<script src="cups.js"></script>
+<script src="cup-audio.js"></script>
+<script src="table-engine.js"></script>
+<script src="table-view.js"></script>
+<script src="score.js"></script>
+<script src="room.js"></script>
+<script src="archive.js"></script>
+<script src="curves.js"></script>
+<script src="lens-data.js"></script>
+<script src="lens.js"></script>
+<script src="analysis.js"></script>
+<script src="branch.js"></script>
+<script src="review.js"></script>
+<script src="research-data.js"></script>
+<script src="study-actions.js"></script>
+<script src="move-values.js"></script>
+<script src="next-move.js"></script>
+<script src="lesson.js"></script>
+<script src="coach-engine.js"></script>
+<script src="reader-data.js"></script>
+<script src="robust.js"></script>
+<script src="net-coach.js"></script>
+<script src="coaches.js"></script>
+<script src="transfer.js"></script>
+<script src="coach-current.js"></script>
+<script src="peak-tables.js"></script>
+<script src="peak.js"></script>
+<script src="perfect.js"></script>
+<script src="peak-scores.js"></script>
+<script src="peak-report.js"></script>
+<script src="bench-opponents.js"></script>
+<script src="bench-engine.js"></script>
+<script src="bench-scores.js"></script>
+<script src="bench-room.js"></script>
+<script src="benchmark.js"></script>
+<script src="research.js"></script>
+<script src="difficulty.js"></script>
+<script src="coach-table.js"></script>
+<script src="coach-scores.js"></script>
+<script src="coach-report.js"></script>
+<script src="practice.js"></script>
+<script src="league-data.js"></script>
+<script src="track-data.js"></script>
+<script src="competition.js"></script>
+<script src="round-scores.js"></script>
+<script src="round-robin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
