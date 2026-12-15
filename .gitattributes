@@ -1,0 +1,12 @@
+# Preserve experiment file hashes on checkout regardless of core.autocrlf.
+* -text
+*.png binary
+*.jpg binary
+*.zip binary
+*.mp4 binary
+*.pt binary
+*.sqlite binary
+*.pdf binary
+*.gz binary
+*.npz binary
+
