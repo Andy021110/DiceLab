@@ -1,0 +1,183 @@
+{
+  "algorithm": "Vanilla simultaneous tabular CFR, reach-weighted average",
+  "chance": "exact enumeration",
+  "seed": null,
+  "hardware": "arm64",
+  "created": "2026-12-14T22:15:01.812631+08:00",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "sha256": "709da3c6f471bf7df528a923c8a3312404fc7eb695f389d65f78113faa6402d3",
+  "runs": [
+    {
+      "faces": 3,
+      "mode": "cancel",
+      "information_sets": 192,
+      "lp_first_value": 0.3333333333333333,
+      "lp_first_win": 0.6666666666666666,
+      "exact_value": "1/3",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 5.551115123125783e-17,
+      "uniform_exploitability": 0.6021604938271605,
+      "iteration": 10000,
+      "first_value": 0.3327979512113076,
+      "first_br": 0.33334444444444444,
+      "second_br": -0.33272053746417485,
+      "nash_conv": 0.0006239069802695951,
+      "exploitability": 0.00031195349013479756,
+      "runtime_seconds": 0.5317
+    },
+    {
+      "faces": 3,
+      "mode": "always",
+      "information_sets": 192,
+      "lp_first_value": 0.3333333333333333,
+      "lp_first_win": 0.6666666666666666,
+      "exact_value": "1/3",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 5.551115123125783e-17,
+      "uniform_exploitability": 0.5092592592592593,
+      "iteration": 10000,
+      "first_value": 0.33300859099436764,
+      "first_br": 0.33334444444444444,
+      "second_br": -0.3329702454020745,
+      "nash_conv": 0.0003741990423699604,
+      "exploitability": 0.0001870995211849802,
+      "runtime_seconds": 0.5093
+    },
+    {
+      "faces": 3,
+      "mode": "none",
+      "information_sets": 192,
+      "lp_first_value": -0.1111111111111111,
+      "lp_first_win": 0.4444444444444444,
+      "exact_value": "-1/9",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 4.163336342344337e-17,
+      "uniform_exploitability": 0.7182098765432099,
+      "iteration": 10000,
+      "first_value": -0.11051662920954264,
+      "first_br": -0.11041644794465814,
+      "second_br": 0.1111634284016637,
+      "nash_conv": 0.0007469804570055527,
+      "exploitability": 0.00037349022850277636,
+      "runtime_seconds": 0.4937
+    },
+    {
+      "faces": 4,
+      "mode": "cancel",
+      "information_sets": 1024,
+      "lp_first_value": -0.0,
+      "lp_first_win": 0.5,
+      "exact_value": "0",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 1.7780915628762273e-17,
+      "uniform_exploitability": 0.7066964285714286,
+      "iteration": 10000,
+      "first_value": 0.0004416843303560389,
+      "first_br": 0.00707057742472865,
+      "second_br": 0.003099678642631571,
+      "nash_conv": 0.01017025606736022,
+      "exploitability": 0.00508512803368011,
+      "runtime_seconds": 1.1908
+    },
+    {
+      "faces": 4,
+      "mode": "always",
+      "information_sets": 1024,
+      "lp_first_value": -0.0,
+      "lp_first_win": 0.5,
+      "exact_value": "0",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 3.469446951953614e-17,
+      "uniform_exploitability": 0.614174107142857,
+      "iteration": 10000,
+      "first_value": 0.00032801656268671014,
+      "first_br": 0.004722011983247412,
+      "second_br": 0.0033632267451933345,
+      "nash_conv": 0.008085238728440747,
+      "exploitability": 0.004042619364220373,
+      "runtime_seconds": 1.1689
+    },
+    {
+      "faces": 4,
+      "mode": "none",
+      "information_sets": 1024,
+      "lp_first_value": -0.125,
+      "lp_first_win": 0.4375,
+      "exact_value": "-1/8",
+      "duality_gap": 0.0,
+      "lp_dp_max_error": 8.326672684688674e-17,
+      "uniform_exploitability": 0.8044270833333333,
+      "iteration": 10000,
+      "first_value": -0.12463774018549968,
+      "first_br": -0.12454541721205442,
+      "second_br": 0.12507654645843813,
+      "nash_conv": 0.0005311292463837103,
+      "exploitability": 0.00026556462319185514,
+      "runtime_seconds": 1.1645
+    }
+  ],
+  "hidden_rule": [
+    {
+      "faces": 3,
+      "shared_seat": 0,
+      "rules": [
+        "cancel",
+        "always"
+      ],
+      "value": "1/3",
+      "guaranteed_win": "2/3",
+      "duality_gap": 0.0,
+      "adversary_rule_weights": [
+        1.0,
+        -0.0
+      ]
+    },
+    {
+      "faces": 3,
+      "shared_seat": 1,
+      "rules": [
+        "cancel",
+        "always"
+      ],
+      "value": "-1/3",
+      "guaranteed_win": "1/3",
+      "duality_gap": 0.0,
+      "adversary_rule_weights": [
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "faces": 4,
+      "shared_seat": 0,
+      "rules": [
+        "cancel",
+        "always"
+      ],
+      "value": "0",
+      "guaranteed_win": "1/2",
+      "duality_gap": 0.0,
+      "adversary_rule_weights": [
+        0.6666666666666666,
+        0.3333333333333333
+      ]
+    },
+    {
+      "faces": 4,
+      "shared_seat": 1,
+      "rules": [
+        "cancel",
+        "always"
+      ],
+      "value": "-1/16",
+      "guaranteed_win": "15/32",
+      "duality_gap": 0.0,
+      "adversary_rule_weights": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

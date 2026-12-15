@@ -1,0 +1,120 @@
+{
+  "args": {
+    "model": "results/full-17/step400.pt",
+    "out": "results/bluff/pilot-full-17-step400",
+    "seed": 7138101,
+    "games": 5000,
+    "reps": 64,
+    "resamples": 2000
+  },
+  "model_config": {
+    "history": "full",
+    "mode": "cancel",
+    "hidden": 128,
+    "min_bid": 3
+  },
+  "model_sha256": "ad3d54363f6b3e55adda99de0563da525e8a0415473efd48dd806188e34514be",
+  "source_sha256": "700fd9161d14aef0b7d4ebb4b0b1ad5b28d7da3130a345c93382c7095ff5a65d",
+  "policy_sha256": "390c307ade6fd51e773b0b7addb99e8b874d8562161bec67139ab4f29f78ec43",
+  "protocol_sha256": "3c2258e7ec9ca154f819a86181f9a21f4c8d3fa45d85ef71dd910e8fd33f4fb8",
+  "bids": 10283,
+  "first_player_win": 0.5134,
+  "primary_threshold": 0.25,
+  "estimates": [
+    {
+      "threshold": 0.1,
+      "nodes": 52,
+      "share": 0.0050568900126422255,
+      "games": 50,
+      "direct_nodes": 52,
+      "chosen_win": 0.09735576923076923,
+      "safe_win": 0.3707932692307692,
+      "force_open_win": 0.041083332717547175,
+      "safe_force_open_win": 0.4627098896103199,
+      "opponent_calls": 0.8407451923076923,
+      "direct_win": 0.0923991247657916,
+      "chosen_when_direct_legal": 0.09735576923076923,
+      "vs_safe": {
+        "delta": -0.2734375,
+        "ci95": [
+          -0.3482215644409938,
+          -0.20542350029550838
+        ],
+        "valid_resamples": 2000
+      },
+      "vs_direct": {
+        "delta": 0.004956644464977635,
+        "ci95": [
+          -0.055614331734189656,
+          0.057643870248537024
+        ],
+        "valid_resamples": 2000
+      }
+    },
+    {
+      "threshold": 0.25,
+      "nodes": 806,
+      "share": 0.07838179519595449,
+      "games": 789,
+      "direct_nodes": 154,
+      "chosen_win": 0.4340299317617866,
+      "safe_win": 0.6948472394540943,
+      "force_open_win": 0.19912973849788415,
+      "safe_force_open_win": 0.8540656847547324,
+      "opponent_calls": 0.5018028846153846,
+      "direct_win": 0.15057986775079985,
+      "chosen_when_direct_legal": 0.1942978896103896,
+      "vs_safe": {
+        "delta": -0.2608173076923077,
+        "ci95": [
+          -0.26972032506098154,
+          -0.25286525901760276
+        ],
+        "valid_resamples": 2000
+      },
+      "vs_direct": {
+        "delta": 0.043718021859589735,
+        "ci95": [
+          0.016169379672277256,
+          0.07067382514045872
+        ],
+        "valid_resamples": 2000
+      }
+    },
+    {
+      "threshold": 0.4,
+      "nodes": 899,
+      "share": 0.08742584848779539,
+      "games": 871,
+      "direct_nodes": 247,
+      "chosen_win": 0.4212840656284761,
+      "safe_win": 0.6657570912124583,
+      "force_open_win": 0.21860874332675057,
+      "safe_force_open_win": 0.8336903443639939,
+      "opponent_calls": 0.5132612625139044,
+      "direct_win": 0.09824475112523655,
+      "chosen_when_direct_legal": 0.23817054655870445,
+      "vs_safe": {
+        "delta": -0.2444730255839822,
+        "ci95": [
+          -0.25395758791120526,
+          -0.23606580764757198
+        ],
+        "valid_resamples": 2000
+      },
+      "vs_direct": {
+        "delta": 0.13992579543346761,
+        "ci95": [
+          0.11509312457885593,
+          0.1642859764136717
+        ],
+        "valid_resamples": 2000
+      }
+    }
+  ],
+  "runtime_s": 1.4879338750000002,
+  "start_seat": 0,
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "torch": "2.8.0",
+  "numpy": "2.0.2"
+}

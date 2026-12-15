@@ -1,0 +1,193 @@
+{
+  "pilot-full-17-step400": {
+    "model_sha256": "ad3d54363f6b3e55adda99de0563da525e8a0415473efd48dd806188e34514be",
+    "rolls": 5000,
+    "observed_bids": 10283,
+    "record_check": "passed",
+    "first_bid_counts": {
+      "18": 4991,
+      "22": 2,
+      "14": 1,
+      "16": 5,
+      "24": 1
+    },
+    "opens": {
+      "17": {
+        "observed": 0,
+        "exact_p": 3.297750999095685e-05,
+        "exact_p_call": 0.3489490426773219,
+        "max_p_call": 0.9972651094991544,
+        "unassisted_nodes": 0,
+        "forced_win_given_unassisted": 0.2098765432098765,
+        "continuations": 0,
+        "immediate_challenges": 0
+      },
+      "18": {
+        "observed": 4991,
+        "exact_p": 0.9975977695195776,
+        "exact_p_call": 0.4489388823166012,
+        "max_p_call": 0.9996352239816594,
+        "unassisted_nodes": 651,
+        "forced_win_given_unassisted": 0.2098765432098765,
+        "continuations": 41664,
+        "immediate_challenges": 18732
+      }
+    },
+    "splits": {
+      "opening": {
+        "nodes": 652,
+        "mean_p": 0.20987654320987653,
+        "chosen_win": 0.49065375766871167,
+        "safe_win": 0.7537864263803681,
+        "chosen_opened": 18760,
+        "delta": -0.2631326687116564,
+        "ci95": [
+          -0.2691635646056706,
+          -0.25753730524851076
+        ]
+      },
+      "later": {
+        "nodes": 154,
+        "mean_p": 0.15363027958737088,
+        "chosen_win": 0.1942978896103896,
+        "safe_win": 0.4453125,
+        "chosen_opened": 7125,
+        "delta": -0.25101461038961037,
+        "ci95": [
+          -0.28859700647643166,
+          -0.2167657398897059
+        ]
+      },
+      "opening_3x6": {
+        "nodes": 651,
+        "mean_p": 0.20987654320987653,
+        "chosen_win": 0.4905913978494624,
+        "safe_win": 0.7543442780337941,
+        "chosen_opened": 18732,
+        "delta": -0.2637528801843318,
+        "ci95": [
+          -0.26968234402888297,
+          -0.2581216374916786
+        ]
+      },
+      "all_except_opening_3x5": {
+        "nodes": 806,
+        "mean_p": 0.19912973849788415,
+        "chosen_win": 0.4340299317617866,
+        "safe_win": 0.6948472394540943,
+        "chosen_opened": 25885,
+        "delta": -0.2608173076923077,
+        "ci95": [
+          -0.26972032506098154,
+          -0.25286525901760276
+        ]
+      }
+    },
+    "bids_of_ones": 2
+  },
+  "full-17": {
+    "model_sha256": "1b7a0aaa727e5114643bdef631e6ab64be7b14b040d6d34339bd8ba2415170ed",
+    "rolls": 5000,
+    "observed_bids": 18710,
+    "record_check": "passed",
+    "first_bid_counts": {
+      "17": 4435,
+      "15": 96,
+      "23": 91,
+      "18": 228,
+      "22": 34,
+      "20": 61,
+      "24": 23,
+      "21": 17,
+      "28": 6,
+      "30": 1,
+      "27": 6,
+      "29": 2
+    },
+    "opens": {
+      "17": {
+        "observed": 4435,
+        "exact_p": 0.8905610856851348,
+        "exact_p_call": 2.588445470949808e-07,
+        "max_p_call": 1.9216734787869253e-05,
+        "unassisted_nodes": 650,
+        "forced_win_given_unassisted": 0.2098765432098765,
+        "continuations": 41600,
+        "immediate_challenges": 0
+      },
+      "18": {
+        "observed": 228,
+        "exact_p": 0.043057778017212146,
+        "exact_p_call": 0.12594870314264786,
+        "max_p_call": 0.9998753903019697,
+        "unassisted_nodes": 216,
+        "forced_win_given_unassisted": 0.2098765432098765,
+        "continuations": 13824,
+        "immediate_challenges": 1789
+      }
+    },
+    "splits": {
+      "opening": {
+        "nodes": 984,
+        "mean_p": 0.2033524038944093,
+        "chosen_win": 0.5627064278455285,
+        "safe_win": 0.4927750254065041,
+        "chosen_opened": 3362,
+        "delta": 0.06993140243902439,
+        "ci95": [
+          0.059045217322822544,
+          0.08153381682409061
+        ]
+      },
+      "later": {
+        "nodes": 5176,
+        "mean_p": 0.1411106216095825,
+        "chosen_win": 0.4229194841576507,
+        "safe_win": 0.42414811147604325,
+        "chosen_opened": 107050,
+        "delta": -0.0012286273183925811,
+        "ci95": [
+          -0.007330258120106617,
+          0.004944530358897796
+        ]
+      },
+      "opening_3x5": {
+        "nodes": 650,
+        "mean_p": 0.20987654320987653,
+        "chosen_win": 0.6082211538461538,
+        "safe_win": 0.48814903846153845,
+        "chosen_opened": 0,
+        "delta": 0.12007211538461539,
+        "ci95": [
+          0.10733538844248208,
+          0.13253521197535661
+        ]
+      },
+      "opening_3x6": {
+        "nodes": 216,
+        "mean_p": 0.20987654320987656,
+        "chosen_win": 0.44654224537037035,
+        "safe_win": 0.5227864583333334,
+        "chosen_opened": 1789,
+        "delta": -0.07624421296296297,
+        "ci95": [
+          -0.09699665987318841,
+          -0.05600236990879563
+        ]
+      },
+      "all_except_opening_3x5": {
+        "nodes": 5510,
+        "mean_p": 0.14411390014462394,
+        "chosen_win": 0.4260237068965517,
+        "safe_win": 0.4288537885662432,
+        "chosen_opened": 110412,
+        "delta": -0.00283008166969147,
+        "ci95": [
+          -0.008729743686362321,
+          0.0032314858270800413
+        ]
+      }
+    },
+    "bids_of_ones": 1
+  }
+}

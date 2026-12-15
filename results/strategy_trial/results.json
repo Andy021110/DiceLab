@@ -1,0 +1,457 @@
+{
+  "seed": 821763,
+  "games_per_rival": 30000,
+  "seat": 1,
+  "chosen": {
+    "face": 0,
+    "at_most": 0
+  },
+  "development": [
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 626,
+      "regressions": 69,
+      "improvements": 230,
+      "before": 0.4938,
+      "after": 0.526,
+      "paired_delta": [
+        0.0322,
+        0.02548003402689151,
+        0.03891996597310849
+      ],
+      "net": 161
+    },
+    {
+      "rule": {
+        "face": 5,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 575,
+      "regressions": 65,
+      "improvements": 222,
+      "before": 0.4938,
+      "after": 0.5252,
+      "paired_delta": [
+        0.0314,
+        0.024815722837398867,
+        0.037984277162601124
+      ],
+      "net": 157
+    },
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 2143,
+      "regressions": 509,
+      "improvements": 641,
+      "before": 0.4938,
+      "after": 0.5202,
+      "paired_delta": [
+        0.0264,
+        0.013125462178905336,
+        0.03967453782109466
+      ],
+      "net": 132
+    },
+    {
+      "rule": {
+        "face": 5,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 1996,
+      "regressions": 498,
+      "improvements": 592,
+      "before": 0.4938,
+      "after": 0.5126,
+      "paired_delta": [
+        0.0188,
+        0.00586726416760854,
+        0.03173273583239146
+      ],
+      "net": 94
+    },
+    {
+      "rule": {
+        "face": 6,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 176,
+      "regressions": 3,
+      "improvements": 84,
+      "before": 0.4938,
+      "after": 0.51,
+      "paired_delta": [
+        0.0162,
+        0.012570983046056356,
+        0.01982901695394364
+      ],
+      "net": 81
+    },
+    {
+      "rule": {
+        "face": 6,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 101,
+      "regressions": 0,
+      "improvements": 40,
+      "before": 0.4938,
+      "after": 0.5018,
+      "paired_delta": [
+        0.008,
+        0.00553046416477746,
+        0.01046953583522254
+      ],
+      "net": 40
+    },
+    {
+      "rule": {
+        "face": 3,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 17,
+      "regressions": 4,
+      "improvements": 7,
+      "before": 0.4938,
+      "after": 0.4944,
+      "paired_delta": [
+        0.0006,
+        -0.0007001405608223979,
+        0.0019001405608223979
+      ],
+      "net": 3
+    },
+    {
+      "rule": {
+        "face": 6,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 34,
+      "regressions": 0,
+      "improvements": 1,
+      "before": 0.4938,
+      "after": 0.494,
+      "paired_delta": [
+        0.0002,
+        -0.00019199999999999998,
+        0.000592
+      ],
+      "net": 1
+    },
+    {
+      "rule": {
+        "face": 1,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 1,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 1,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 2,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 2,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 2,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 4,
+        "at_most": 0
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 4,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 4,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 0,
+      "regressions": 0,
+      "improvements": 0,
+      "before": 0.4938,
+      "after": 0.4938,
+      "paired_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": 0
+    },
+    {
+      "rule": {
+        "face": 3,
+        "at_most": 1
+      },
+      "n": 5000,
+      "hits": 46,
+      "regressions": 11,
+      "improvements": 9,
+      "before": 0.4938,
+      "after": 0.4934,
+      "paired_delta": [
+        -0.0004,
+        -0.002153217562986588,
+        0.0013532175629865882
+      ],
+      "net": -2
+    },
+    {
+      "rule": {
+        "face": 3,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 80,
+      "regressions": 26,
+      "improvements": 15,
+      "before": 0.4938,
+      "after": 0.4916,
+      "paired_delta": [
+        -0.0022,
+        -0.004709534794374613,
+        0.00030953479437461316
+      ],
+      "net": -11
+    },
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 3792,
+      "regressions": 1138,
+      "improvements": 840,
+      "before": 0.4938,
+      "after": 0.4342,
+      "paired_delta": [
+        -0.0596,
+        -0.07695737457449207,
+        -0.042242625425507926
+      ],
+      "net": -298
+    },
+    {
+      "rule": {
+        "face": 5,
+        "at_most": 2
+      },
+      "n": 5000,
+      "hits": 3536,
+      "regressions": 1109,
+      "improvements": 741,
+      "before": 0.4938,
+      "after": 0.4202,
+      "paired_delta": [
+        -0.0736,
+        -0.09033835343718005,
+        -0.056861646562819945
+      ],
+      "net": -368
+    }
+  ],
+  "tests": [
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 0
+      },
+      "n": 30000,
+      "hits": 3697,
+      "regressions": 485,
+      "improvements": 1365,
+      "before": 0.49796666666666667,
+      "after": 0.5273,
+      "paired_delta": [
+        0.029333333333333333,
+        0.026542867601668404,
+        0.032123799064998265
+      ],
+      "net": 880,
+      "rival": "full-17"
+    },
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 0
+      },
+      "n": 30000,
+      "hits": 3995,
+      "regressions": 307,
+      "improvements": 504,
+      "before": 0.46936666666666665,
+      "after": 0.4759333333333333,
+      "paired_delta": [
+        0.006566666666666667,
+        0.004707553476865847,
+        0.008425779856467487
+      ],
+      "net": 197,
+      "rival": "full-29"
+    },
+    {
+      "rule": {
+        "face": 0,
+        "at_most": 0
+      },
+      "n": 30000,
+      "hits": 2125,
+      "regressions": 317,
+      "improvements": 152,
+      "before": 0.4847,
+      "after": 0.4792,
+      "paired_delta": [
+        -0.0055,
+        -0.006913539328857031,
+        -0.0040864606711429685
+      ],
+      "net": -165,
+      "rival": "full-43"
+    }
+  ],
+  "torch": "2.8.0",
+  "numpy": "2.0.2",
+  "python": "3.9.6",
+  "hashes": {
+    "results/full-17/final.pt": "1b7a0aaa727e5114643bdef631e6ab64be7b14b040d6d34339bd8ba2415170ed",
+    "results/full-29/final.pt": "a73d2369bc27fcf59817f96152204b36341b410e87f0d9145c406afbe79ec99d",
+    "results/full-43/final.pt": "ec0e6bfd66f2952dc8cb36d013ceb8ab28ac9706cbb1a6279db5fdd430e83169",
+    "results/bluff/full-17/games.jsonl": "f64ed216d756d0c82085254db35f4473ef27c7125f47c986c01ad39cbd4ad537"
+  }
+}

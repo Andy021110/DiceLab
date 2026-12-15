@@ -1,0 +1,9 @@
+{
+  "batch": 4096,
+  "updates": 30,
+  "throughput": 29230.15920270434,
+  "median_sps": 31093.53440772663,
+  "max_rss_mib": 369.21875,
+  "torch_peak_allocated_mib": null,
+  "hardware": "arm64"
+}

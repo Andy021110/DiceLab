@@ -1,0 +1,10 @@
+{
+  "responder_first": 0.9283506548899372,
+  "responder_second": 0.8058473735739803,
+  "mean_win": 0.8670990142319588,
+  "exploitability_lower_bound": 0.7341980284639176,
+  "mc_win": [
+    0.92995,
+    0.8053
+  ]
+}

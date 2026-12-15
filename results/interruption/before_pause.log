@@ -1,0 +1,18 @@
+results/full-17 1 vs prob 0.036 games/s 10272 mean length 4.49
+results/last-17 1 vs prob 0.038 games/s 10271 mean length 4.52
+results/two-17 1 vs prob 0.036 games/s 10272 mean length 4.51
+results/full-17 100 vs prob 0.392 games/s 26577 mean length 3.44
+results/last-17 100 vs prob 0.375 games/s 27833 mean length 3.35
+results/two-17 100 vs prob 0.381 games/s 20651 mean length 3.62
+results/full-17 200 vs prob 0.374 games/s 25928 mean length 3.3
+results/last-17 200 vs prob 0.392 games/s 27453 mean length 3.54
+results/two-17 200 vs prob 0.379 games/s 28570 mean length 3.11
+results/full-17 300 vs prob 0.356 games/s 40374 mean length 3.72
+results/last-17 300 vs prob 0.444 games/s 38193 mean length 3.82
+results/two-17 300 vs prob 0.435 games/s 39033 mean length 3.88
+results/full-17 400 vs prob 0.366 games/s 37860 mean length 3.73
+results/last-17 400 vs prob 0.5 games/s 36959 mean length 4.12
+results/two-17 400 vs prob 0.53 games/s 32253 mean length 4.26
+./run_grid.sh: line 4: 62506 Terminated: 15          python3 -m dicelab.train --out "$output" --history "$group" --seed "$seed" --mode "$mode" --steps 3000 --every 100 --device "${DEVICE:-cpu}" $flag
+./run_grid.sh: line 4: 62507 Terminated: 15          python3 -m dicelab.train --out "$output" --history "$group" --seed "$seed" --mode "$mode" --steps 3000 --every 100 --device "${DEVICE:-cpu}" $flag
+./run_grid.sh: line 4: 62505 Terminated: 15          python3 -m dicelab.train --out "$output" --history "$group" --seed "$seed" --mode "$mode" --steps 3000 --every 100 --device "${DEVICE:-cpu}" $flag
