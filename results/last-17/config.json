@@ -1,0 +1,33 @@
+{
+  "args": {
+    "out": "results/last-17",
+    "history": "last",
+    "mode": "cancel",
+    "device": "cpu",
+    "seed": 17,
+    "steps": 3000,
+    "batch": 1024,
+    "minibatch": 1024,
+    "hidden": 128,
+    "threads": 1,
+    "epochs": 3,
+    "every": 100,
+    "min_bid": 3,
+    "eval_pairs": 1024,
+    "lr": 0.001,
+    "entropy": 0.015,
+    "resume": false
+  },
+  "hardware": "arm64",
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "torch": "2.8.0",
+  "numpy": "2.0.2",
+  "params": 41294,
+  "sources": {
+    "train.py": "eb57f1c137f11e8c33f9ef4111d7fd2146e0de7c2ed2076ef908dfb91500138e",
+    "policy.py": "390c307ade6fd51e773b0b7addb99e8b874d8562161bec67139ab4f29f78ec43",
+    "arena.py": "d6d877dfa3155476c9d9d072559317893076515f4544e8889900d770c0dfe72c"
+  },
+  "started": "2026-12-14 22:11:19 +0800"
+}
